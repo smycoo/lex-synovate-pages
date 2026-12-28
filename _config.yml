@@ -1,0 +1,9 @@
+# Only deploy the cover, unlisted review page and its supporting assets.
+exclude:
+  - README.md
+  - versions.html
+  - lex-synovate-v2.html
+  - lex-synovate-v3.html
+  - office
+  - worker.js
+  - wrangler.jsonc
