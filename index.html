@@ -15,16 +15,55 @@ svg{width:clamp(70px,11vh,112px);align-self:start}
 section{padding:34px 0}
 h1{font-size:clamp(36px,10.9vw,154px);font-weight:400;letter-spacing:-.055em;line-height:1.13;margin:0 0 .38em}
 i{color:#e7ca92}
-sup{font: .14em Arial,sans-serif;vertical-align:top;display:inline-block;margin:.95em 0 0 .35em}
+sup{font: .14em Arial,sans-serif;align-self:flex-start;display:inline-block;margin:1.35em 0 0 .55em}
 p,footer{font:500 clamp(10px,1.1vw,14px)/1.7 Arial,sans-serif;text-transform:uppercase;letter-spacing:.32em}
 p{display:flex;align-items:center;justify-content:center;gap:1.6em;margin:0}
 p:before,p:after{content:"";height:1px;background:#cda968;width:min(8vw,100px)}
 footer{align-self:end;color:#d7c6a8;letter-spacing:.24em;font-size:clamp(9px,.9vw,12px)}
+.seal{align-self:start;background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.seal:focus-visible{outline:1px solid #d9b46e;outline-offset:6px}
+.seal svg{display:block}
+section{position:relative}
+h1{font-size:min(11.8vw,22vh,154px);white-space:nowrap;display:flex;align-items:baseline;justify-content:center;margin-bottom:.65em}
+.suffix{position:relative;display:inline-block;text-align:left}
+.invitation{position:absolute;left:0;top:0;opacity:0}
+h1 i{margin-left:.26em}
+.flourish{position:absolute;pointer-events:none;left:-.48em;top:.12em;width:1.65em;height:1em;overflow:visible}
+.flourish path{fill:none;stroke:#dfb977;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1}
+.echo{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .playing .suffix{animation:close-gap 4.8s both}
+  .playing .invitation{animation:leave 4.8s both}
+  .playing .letter,.playing sup{animation:arrive 4.8s both;display:inline-block}
+  .playing .flourish path{animation:ink 4.8s both}
+  @keyframes close-gap{
+    0%,38%{width:var(--long)}
+    65%,100%{width:var(--short)}
+  }
+  @keyframes leave{
+    0%,35%{opacity:1;transform:none}
+    51%,100%{opacity:0;transform:translateY(-.08em) scale(.86);filter:blur(.025em)}
+  }
+  @keyframes arrive{
+    0%,46%{opacity:0;transform:translateY(.08em)}
+    66%,100%{opacity:1;transform:none}
+  }
+  @keyframes ink{
+    0%,36%{stroke-dashoffset:1;opacity:0}
+    43%{opacity:1}
+    65%{stroke-dashoffset:0;opacity:1}
+    88%,100%{stroke-dashoffset:-1;opacity:0}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .echo{display:block;font-style:italic;font-size:clamp(19px,2.3vw,32px);margin-bottom:1.4em;color:#e7ca92}
+  .seal{cursor:default}
+}
 </style>
 </head>
 <body>
 <main>
-<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1">
+<button type="button" class="seal" aria-label="Replay the name animation" title="Replay"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#EBD9AF"/><stop offset=".5" stop-color="#D9B46E"/><stop offset="1" stop-color="#9C7130"/>
     </linearGradient>
     <symbol id="mark" viewBox="0 0 64 64">
@@ -34,7 +73,34 @@ footer{align-self:end;color:#d7c6a8;letter-spacing:.24em;font-size:clamp(9px,.9v
       <text x="29" y="47" font-family="Bodoni Moda, Georgia, serif" font-size="34" font-style="italic" font-weight="400" fill="url(#brassG)">S</text>
       <path d="M9 44 C 22 50, 44 24, 57 18" fill="none" stroke="url(#brassG)" stroke-width="1.2" stroke-linecap="round"/>
     </symbol></defs><use href="#mark"/></svg>
-<section><h1>Lex <i>Synovate</i><sup>™</sup></h1><p>Coming soon</p></section>
+</button>
+<section>
+  <h1 aria-label="Let’s Synovate. Lex Synovate™"><span>Le</span><span class="suffix"><span class="invitation">t’s</span><span class="letter">x</span><svg class="flourish" aria-hidden="true" viewBox="0 0 165 100"><path pathLength="1" d="M1 78 C45 101 114 3 156 19 Q163 22 153 30"/></svg></span><i>Synovate</i><sup>™</sup></h1>
+  <span class="echo" aria-hidden="true">Let’s Synovate</span>
+  <p>Coming soon</p>
+</section>
+<script>
+const title = document.querySelector('h1');
+const seal = document.querySelector('.seal');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+function measure(){
+  for(const [key,selector] of [['--long','.invitation'],['--short','.letter']]){
+    title.style.setProperty(key,title.querySelector(selector).offsetWidth+'px');
+  }
+}
+function play(){
+  title.classList.remove('playing');
+  seal.disabled = motion.matches;
+  if(seal.disabled) return;
+  measure();
+  title.classList.add('playing');
+}
+seal.addEventListener('click',play);
+motion.addEventListener('change',play);
+window.addEventListener('resize',measure);
+document.fonts.ready.then(measure);
+play();
+</script>
 <footer>Trinidad &amp; Tobago</footer>
 </main>
 </body>
