@@ -1,0 +1,14 @@
+# Files that are in the repo but must not be served on the site
+.git
+.wrangler
+.dev.vars*
+.env*
+node_modules
+.DS_Store
+.npmrc
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+worker.js
+office

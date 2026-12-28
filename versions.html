@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lex Synovate — Website preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter Tight",system-ui,sans-serif;background:#F7F2EA;color:#0D0D10;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+header{max-width:1320px;width:100%;margin:0 auto;padding:56px 28px 36px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6B6A70}
+h1{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:800;font-size:clamp(36px,6vw,72px);letter-spacing:-.04em;line-height:.95;margin:14px 0 16px;text-transform:uppercase}
+h1 em{font-family:"Instrument Serif",serif;font-weight:400;text-transform:none;color:#D93425}
+header p{max-width:58ch;color:#4A4A52;font-size:17px;line-height:1.55}
+main{max-width:1320px;width:100%;margin:0 auto;padding:0 28px 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1}
+.card{border-radius:28px;overflow:hidden;display:flex;flex-direction:column;min-height:460px;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;box-shadow:0 20px 40px -28px rgba(13,13,16,.5)}
+.card:hover{transform:translateY(-6px)}
+.card:focus-visible{outline:3px solid #D93425;outline-offset:4px}
+.art{flex:1;position:relative;padding:34px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.art img{position:absolute;right:-6%;bottom:-38%;width:62%;mix-blend-mode:multiply;pointer-events:none}
+.v1 .art{background:radial-gradient(70% 60% at 75% 30%,#F4EEE3,#DDD1BC 70%),#0A0F1C}
+.v1 .art::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0A0F1C 0 46%,transparent 46%)}
+.v1 .label{position:relative;color:#F4EEE3;max-width:46%}
+.v1 .label b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(28px,2.5vw,38px);line-height:1;display:block}
+.v1 .label b i{color:#D9B46E}
+.v1 .chip{border-color:rgba(217,180,110,.5);color:#D9B46E}
+.v2 .art{background:radial-gradient(60% 55% at 72% 34%,#fff,#D8ECE6 75%)}
+.v2 .art::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0E4D47 0 46%,transparent 46%)}
+.v2 .label{position:relative;color:#fff;max-width:46%}
+.v2 .label b{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(26px,2.4vw,36px);line-height:.95;display:block}
+.v2 .label b i{font-family:"Instrument Serif",serif;font-weight:400;text-transform:none;color:#F4B728}
+.v2 .chip{border-color:rgba(244,183,40,.6);color:#F4B728}
+.chip{display:inline-block;margin-bottom:14px;border:1px solid;border-radius:99px;padding:5px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.swatches{display:flex;gap:6px;margin-top:18px}
+.swatches i{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6)}
+.info{background:#fff;padding:24px 30px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.info p{font-size:15px;color:#4A4A52;line-height:1.5;max-width:40ch}
+.info p strong{color:#0D0D10;display:block;font-size:17px;margin-bottom:2px}
+.go{flex:none;width:52px;height:52px;border-radius:50%;background:#0D0D10;color:#fff;display:grid;place-items:center;font-size:20px;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .go{transform:rotate(-45deg);background:#D93425}
+footer{max-width:1320px;width:100%;margin:0 auto;padding:0 28px 40px;font-size:13px;color:#6B6A70}
+.v3 .art{background:radial-gradient(60% 55% at 72% 34%,#fff,#ECE3F2 75%)}
+.v3 .art::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#3B1F4E 0 46%,transparent 46%)}
+.v3 .label{position:relative;color:#fff;max-width:46%}
+.v3 .label b{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(26px,2.4vw,36px);line-height:.95;display:block}
+.v3 .label b i{font-family:"Instrument Serif",serif;font-weight:400;text-transform:none;color:#FFB58A}
+.v3 .chip{border-color:rgba(255,181,138,.6);color:#FFB58A}
+.v3:hover .go{background:#C2410C}
+@media (max-width:1080px){main{grid-template-columns:1fr;max-width:720px}.card{min-height:400px}}
+.office{max-width:1264px;width:calc(100% - 56px);margin:0 auto 48px;background:#0D0D10;color:#F7F2EA;border-radius:28px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;line-height:1.5}
+.office strong{display:block;font-size:20px;margin-bottom:4px}
+.office .go{background:#D93425}
+.office:focus-visible{outline:3px solid #D93425;outline-offset:4px}
+</style>
+</head>
+<body>
+<header>
+  <span class="eyebrow">Lex Synovate · Website preview for Sheldon Mycoo</span>
+  <h1>Three directions. <em>One chosen.</em></h1>
+  <p>Version 1, Classic, is the firm’s site now. The other two are kept here for reference.</p>
+</header>
+<main>
+  <a class="card v3" href="lex-synovate-v3.html">
+    <div class="art">
+      <img src="assets/sheldon-mycoo.webp" alt="">
+      <div class="label">
+        <span class="chip">Version 3 · Dusk</span>
+        <b>Court. Board. <i>Same counsel.</i></b>
+        <div class="swatches" aria-label="Palette: plum, burnt orange, peach, black"><i style="background:#3B1F4E"></i><i style="background:#C2410C"></i><i style="background:#FFB58A"></i><i style="background:#0D0D10"></i></div>
+      </div>
+    </div>
+    <div class="info"><p><strong>Dusk</strong>Plum, burnt orange and peach. One page built around booking a consultation: practice areas, how an engagement runs, retainers and invoice payment.</p><span class="go" aria-hidden="true">→</span></div>
+  </a>
+  <a class="card v2" href="lex-synovate-v2.html">
+    <div class="art">
+      <img src="assets/sheldon-mycoo-court.webp" alt="">
+      <div class="label">
+        <span class="chip">Version 2 · Bold</span>
+        <b>Law. Synergy. <i>&amp; innovation.</i></b>
+        <div class="swatches" aria-label="Palette: teal, red, gold, black"><i style="background:#0E4D47"></i><i style="background:#D93425"></i><i style="background:#F4B728"></i><i style="background:#0D0D10"></i></div>
+      </div>
+    </div>
+    <div class="info"><p><strong>Caribbean Signal</strong>Big type, T&amp;T red, deep teal and gold. Includes GC retainer plans and the corporate and client portal demos.</p><span class="go" aria-hidden="true">→</span></div>
+  </a>
+  <a class="card v1" href="/">
+    <div class="art">
+      <img src="assets/sheldon-mycoo.webp" alt="">
+      <div class="label">
+        <span class="chip">Version 1 · Classic</span>
+        <b>Strategic counsel, <i>refined.</i></b>
+        <div class="swatches" aria-label="Palette: navy, brass, vellum"><i style="background:#0A0F1C"></i><i style="background:#B98A3E"></i><i style="background:#F4EEE3"></i></div>
+      </div>
+    </div>
+    <div class="info"><p><strong>Classic</strong>Ink navy, brass and an elegant serif. Quieter and traditional, with a corporate consulting focus.</p><span class="go" aria-hidden="true">→</span></div>
+  </a>
+</main>
+<a class="office" href="https://lex-synovate-office.atlascaribbean.workers.dev/"><span><strong>See the office behind the website</strong>A demonstration of a day in the practice: hearings, conflicts, client letters, papers and money. Every client in it is made up.</span><span class="go" aria-hidden="true">→</span></a>
+<footer>Preview only: placeholder contact details, a library still in preparation and a demonstration portal. Not yet public.</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  // The demonstration office: static files only, with no server and no database. Deploy from this folder: npx wrangler deploy
+  "name": "lex-synovate-office",
+  "compatibility_date": "2026-12-16",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+}

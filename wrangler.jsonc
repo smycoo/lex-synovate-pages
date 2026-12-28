@@ -1,0 +1,13 @@
+{
+  // Preview site on Cloudflare Workers: static pages plus a WiPay SANDBOX payment demo (worker.js).
+  // Deploy: npx wrangler deploy. Needs the secret DEMO_SECRET (npx wrangler secret put DEMO_SECRET).
+  "name": "lex-synovate-website",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}

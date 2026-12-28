@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lex Synovate — Sheldon Mycoo · Litigation, General Counsel, Tax & AML</title>
+<meta name="description" content="Lex Synovate provides attorney-led legal and advisory services in litigation, general counsel, tax, AML, forensic, corporate, regulatory and cross-border matters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   LEX/SYNOVATE v2 — "Signal" system
+   Paper white, true ink, ultramarine and a hot vermilion.
+   Syne (display) · Instrument Serif (italic voice) · Inter Tight (text) · JetBrains Mono (data)
+   ========================================================== */
+/* Palette "Caribbean Signal": Trinidad & Tobago red, black and white, with deep sea teal and sun gold.
+   Token names kept from v2 draft: --blue = teal, --lilac = sea glass, --hot = T&T red, --lime = sun gold. */
+:root{
+  --paper:#F7F2EA; --paper-2:#EDE5D8; --white:#FFFFFF;
+  --ink:#0D0D10; --ink-2:#1B1B21; --grey:#6B6A70; --grey-2:#A9A8AE;
+  --blue:#0E4D47; --blue-dk:#08332F; --lilac:#D8ECE6;
+  --hot:#D93425; --hot-lt:#FBE0DB;
+  --lime:#F4B728;
+  --line:rgba(13,13,16,.12); --line-w:rgba(255,255,255,.18);
+  --f-d:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-s:"Instrument Serif",Georgia,serif;
+  --f-t:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-m:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --wrap:1320px; --gut:clamp(18px,3.6vw,48px);
+  --r:22px;
+  --ease:cubic-bezier(.16,.84,.24,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f-t);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+::selection{background:var(--hot);color:var(--white)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.d{font-family:var(--f-d);font-weight:800;letter-spacing:-.035em;line-height:.9;text-transform:uppercase}
+.s{font-family:var(--f-s);font-style:italic;font-weight:400;letter-spacing:-.01em;text-transform:none}
+.tag{font-family:var(--f-m);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.tag .pip{width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.big-p{font-size:clamp(18px,1.55vw,21px);line-height:1.5;max-width:56ch}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 24px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .4s var(--spring),background .3s,color .3s,box-shadow .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn svg{width:16px;height:16px;transition:transform .4s var(--spring)}
+.btn:hover svg{transform:translateX(3px) rotate(-45deg)}
+.b-hot{background:var(--hot);color:var(--white);box-shadow:0 10px 24px -10px rgba(217,52,37,.7)}
+.b-ink{background:var(--ink);color:var(--white)}
+.b-white{background:var(--white);color:var(--ink)}
+.b-line{border:1.5px solid currentColor}
+.b-blue{background:var(--blue);color:var(--white)}
+
+/* ==========================================================
+   NAV
+   ========================================================== */
+.nav-shell{position:sticky;top:12px;z-index:60;padding:0 var(--gut);margin-top:12px}
+.navbar{max-width:var(--wrap);margin:0 auto;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 18px;gap:16px;box-shadow:0 10px 40px -20px rgba(13,13,16,.25)}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo svg{width:38px;height:38px;flex:none}
+.logo .wm{font-family:var(--f-d);font-weight:700;font-size:21px;letter-spacing:-.04em;line-height:1}
+.logo .wm b{color:var(--hot);font-weight:700}
+.logo .wm small{display:block;font-family:var(--f-m);font-weight:400;font-size:9px;letter-spacing:.2em;color:var(--grey);margin-top:4px;text-transform:uppercase}
+.links{display:flex;align-items:center;gap:2px}
+.links a.l{padding:10px 14px;border-radius:999px;font-size:14.5px;font-weight:500;transition:background .25s,color .25s;white-space:nowrap}
+.links a.l:hover{background:var(--paper-2)}
+.links a.l.on{background:var(--ink);color:var(--white)}
+.links .btn{padding:11px 18px;font-size:14px;margin-left:6px}
+.links .portal-btn{border:1.5px solid var(--ink);padding:9.5px 16px;font-size:14px;display:inline-flex;gap:8px;align-items:center;border-radius:999px;font-weight:600;margin-left:6px;white-space:nowrap;transition:background .25s,color .25s}
+.links .portal-btn:hover,.links .portal-btn.on{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.portal-btn i{width:7px;height:7px;border-radius:50%;background:#20C26B;box-shadow:0 0 0 3px rgba(32,194,107,.2)}
+.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--white);align-items:center;justify-content:center;font-family:var(--f-m);font-size:12px}
+
+/* views */
+.view{display:none}
+.view.on{display:block;animation:vin .6s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.dl1{transition-delay:.07s}.dl2{transition-delay:.14s}.dl3{transition-delay:.21s}
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+.hero{margin:-74px 0 0;padding:150px 0 0;background:var(--blue);color:var(--white);position:relative;overflow:hidden;border-radius:0 0 48px 48px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.2px);background-size:26px 26px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(58px,10.4vw,168px);margin:22px 0 0}
+.hero h1 .row{display:block;overflow:hidden}
+.hero h1 .row>span{display:inline-block;transform:translateY(100%);animation:up 1s var(--ease) forwards}
+.hero h1 .row:nth-child(2)>span{animation-delay:.08s}
+.hero h1 .row:nth-child(3)>span{animation-delay:.16s}
+@keyframes up{to{transform:none}}
+.hero h1 .s{color:var(--lime);font-size:.78em;letter-spacing:-.02em;display:inline-block;padding-right:.1em}
+.hero h1 .hl{position:relative;display:inline-block}
+.hero h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em;height:.16em;background:var(--hot);z-index:-1;transform:scaleX(0);transform-origin:left;animation:sweep .9s .9s var(--ease) forwards}
+@keyframes sweep{to{transform:scaleX(1)}}
+.hero-sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;padding-top:50px;padding-bottom:60px}
+.hero-sub p{color:rgba(255,255,255,.86)}
+.proof{display:flex;gap:34px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line-w)}
+.proof div{max-width:190px}
+.proof b{display:block;font-family:var(--f-d);font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:1;color:var(--lime)}
+.proof span{display:block;font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.82);margin-top:6px}
+.hero-sub .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+
+.hero-card{position:relative;align-self:end;justify-self:end;width:320px;aspect-ratio:3/4;transform:rotate(3deg);margin:-340px 90px 0 0}
+.hero-card .photo{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:
+  radial-gradient(90% 60% at 50% 15%,#1C7A70,transparent 70%),linear-gradient(170deg,#0E4D47,#0D0D10);
+  border:2px solid rgba(255,255,255,.3);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.hero-card .photo{background:radial-gradient(70% 55% at 50% 30%,#FFFFFF,#E3E2FF 75%)}
+/* full-length cutout on white: crop to head-and-shoulders, multiply so the white melts into the card */
+.hero-card .photo img{position:absolute;left:50%;top:4%;width:205%;max-width:none;height:auto;transform:translateX(-51%);mix-blend-mode:multiply}
+.nameplate{position:absolute;left:14px;right:14px;bottom:14px;background:var(--ink);color:rgba(255,255,255,.72);border-radius:16px;padding:12px 14px;font-family:var(--f-m);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.nameplate b{display:block;font-family:var(--f-d);font-size:18px;color:#fff;letter-spacing:-.02em;text-transform:none;margin-bottom:2px}
+.logo .wm sup{font-size:9px;color:var(--hot);margin-left:1px}
+.hero-card .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.hero-card .ph svg{width:48%}
+.hero-card .ph small{font-family:var(--f-m);font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.6)}
+.sticker{position:absolute;z-index:3;font-family:var(--f-m);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:9px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 20px -8px rgba(0,0,0,.4);transition:transform .5s var(--spring)}
+.hero-card:hover .sticker{transform:scale(1.08) rotate(0deg)!important}
+.st1{background:var(--hot);color:#fff;top:8%;left:-26%;transform:rotate(-8deg)}
+.st2{background:var(--lime);color:var(--ink);top:36%;right:-18%;transform:rotate(6deg)}
+.st3{background:#fff;color:var(--ink);bottom:24%;left:-30%;transform:rotate(4deg)}
+.st4{background:var(--ink);color:#fff;bottom:6%;right:-10%;transform:rotate(-5deg)}
+
+.spin{position:absolute;top:-56px;right:-56px;width:124px;height:124px;z-index:4;animation:rot 16s linear infinite}
+.spin text{font-family:var(--f-m);font-size:10.4px;letter-spacing:.24em;font-weight:600;fill:var(--ink);text-transform:uppercase}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--white);overflow:hidden;border-radius:999px;margin:-28px auto 0;position:relative;z-index:3;max-width:calc(var(--wrap) - 2*var(--gut));transform:rotate(-1.2deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.marquee .track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-family:var(--f-d);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:-.02em;padding:18px 26px;display:inline-flex;align-items:center;gap:26px;white-space:nowrap}
+.marquee span::after{content:"✳";color:var(--hot);font-size:18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ==========================================================
+   SECTIONS
+   ========================================================== */
+.sec{padding:clamp(90px,11vw,160px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(44px,6.6vw,104px);margin-top:16px}
+.sec-h h2 .s{color:var(--blue)}
+.sec-h p{max-width:42ch;color:var(--grey)}
+
+/* disciplines bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(220px,auto);gap:14px}
+.tile{border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .5s var(--spring),box-shadow .4s;min-height:220px;isolation:isolate}
+.tile:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 60px -30px rgba(13,13,16,.4)}
+.tile .n{font-family:var(--f-m);font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.tile .n .go{width:42px;height:42px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;transition:all .4s var(--spring)}
+.tile .n .go svg{width:16px;height:16px}
+.tile:hover .go{transform:rotate(-45deg);background:currentColor}
+.tile:hover .go svg{color:var(--paper)}
+.tile h3{font-family:var(--f-d);font-weight:800;font-size:clamp(26px,2.4vw,36px);line-height:.95;letter-spacing:-.035em;text-transform:uppercase;margin-top:28px}
+.tile p{font-size:15px;margin-top:12px;max-width:44ch;opacity:.82}
+.tile .ghost{position:absolute;right:-.06em;bottom:-.22em;font-family:var(--f-d);font-weight:800;font-size:180px;line-height:1;opacity:.08;z-index:-1;letter-spacing:-.06em}
+.t1{grid-column:span 4;grid-row:span 2;background:var(--ink);color:var(--white)}
+.t1 h3{font-size:clamp(46px,6vw,92px);margin-top:auto}
+.t1 .ghost{font-size:420px;opacity:.06}
+.t1 .pts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.t1 .pts span{border:1px solid var(--line-w);border-radius:999px;padding:7px 13px;font-size:13px}
+.t2{grid-column:span 2;grid-row:span 2;background:var(--hot);color:var(--white)}
+.t2 h3{font-size:clamp(34px,3.4vw,52px)}
+.t2 .retainer-chip{background:var(--ink);color:#fff;font-family:var(--f-m);font-size:11px;padding:7px 11px;border-radius:999px;align-self:flex-start;margin-top:16px;text-transform:uppercase;letter-spacing:.06em}
+.t3,.t4,.t5,.t6,.t7,.t8{grid-column:span 2}
+.t3{background:var(--blue);color:var(--white)}
+.t4{background:var(--lilac)}
+.t5{background:var(--white);border:1px solid var(--line)}
+.t6{background:var(--lime)}
+.t7{background:var(--white);border:1px solid var(--line)}
+.t8{background:var(--hot-lt)}
+
+/* two rooms: cut-out portraits over giant words, multiply melts the white backdrop */
+.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.room{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/4.6;isolation:isolate;transition:transform .5s var(--spring)}
+.room:hover{transform:translateY(-6px)}
+.room.court{background:radial-gradient(60% 45% at 50% 30%,#fff,var(--hot-lt) 85%)}
+.room.board{background:radial-gradient(60% 45% at 50% 30%,#fff,var(--lilac) 85%)}
+.room-word{position:absolute;left:0;right:0;top:4%;text-align:center;font-family:var(--f-d);font-weight:800;text-transform:uppercase;letter-spacing:-.06em;font-size:clamp(90px,13vw,200px);line-height:.85;z-index:-1}
+.court .room-word{color:rgba(217,52,37,.26)}
+.board .room-word{color:rgba(14,77,71,.2)}
+.room img{position:absolute;left:50%;top:12%;width:150%;max-width:none;height:auto;transform:translateX(-50.5%);mix-blend-mode:multiply;transition:transform .8s var(--ease)}
+.room:hover img{transform:translateX(-50.5%) scale(1.03)}
+.room-info{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(13,13,16,.92);backdrop-filter:blur(8px);color:#fff;border-radius:22px;padding:22px 24px}
+.room-info h3{font-family:var(--f-d);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(26px,2.6vw,38px);line-height:.95;margin:10px 0 14px}
+.court .room-info .s{color:var(--hot)}
+.board .room-info .s{color:#7FD1C2}
+.room-chips{display:flex;flex-wrap:wrap;gap:6px}
+.room-chips span{font-size:12.5px;border:1px solid var(--line-w);border-radius:999px;padding:5px 11px}
+.st5{background:var(--blue);color:#fff;top:58%;right:-26%;transform:rotate(-4deg);border:1.5px solid #fff}
+.st6{background:#fff;color:var(--ink);top:40%;left:-32%;transform:rotate(-3deg)}
+
+/* ==========================================================
+   RETAINERS
+   ========================================================== */
+.ret{background:var(--ink);color:var(--white);border-radius:48px;margin:0 clamp(8px,1.4vw,18px);position:relative;overflow:hidden}
+.ret::before{content:"";position:absolute;width:900px;height:900px;left:-300px;top:-400px;background:radial-gradient(circle,rgba(28,122,112,.55),transparent 60%);pointer-events:none}
+.ret::after{content:"";position:absolute;width:700px;height:700px;right:-250px;bottom:-300px;background:radial-gradient(circle,rgba(217,52,37,.32),transparent 60%);pointer-events:none}
+.ret .wrap{position:relative;z-index:1}
+.ret h2{font-size:clamp(48px,8vw,132px)}
+.ret h2 .s{color:var(--hot)}
+.ret .sec-h p{color:rgba(255,255,255,.7)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 80px}
+.why div{border-top:2px solid var(--hot);padding-top:18px}
+.why b{font-family:var(--f-d);font-size:20px;text-transform:uppercase;letter-spacing:-.02em;display:block;line-height:1}
+.why p{font-size:14.5px;color:rgba(255,255,255,.66);margin-top:8px}
+
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.tier{background:var(--ink-2);border:1px solid var(--line-w);border-radius:var(--r);padding:34px 30px;display:flex;flex-direction:column;gap:16px;position:relative;transition:transform .5s var(--spring),border-color .3s}
+.tier:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.4)}
+.tier .tn{font-family:var(--f-m);font-size:12px;color:var(--grey-2);display:flex;justify-content:space-between}
+.tier h3{font-family:var(--f-d);font-weight:800;font-size:38px;line-height:.92;text-transform:uppercase;letter-spacing:-.04em}
+.tier .for{font-family:var(--f-s);font-style:italic;font-size:22px;color:var(--hot);line-height:1.2}
+.tier .fee{padding:14px 0;border-top:1px solid var(--line-w);border-bottom:1px solid var(--line-w);font-family:var(--f-m);font-size:12.5px;color:var(--grey-2)}
+.tier .fee b{display:block;font-family:var(--f-d);font-size:22px;color:var(--white);letter-spacing:-.02em;margin-bottom:2px}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.tier li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.tier li::before{content:"↗";color:var(--hot);font-weight:700}
+.tier .btn{margin-top:auto;justify-content:center}
+.tier.feat{background:var(--white);color:var(--ink);transform:translateY(-14px)}
+.tier.feat:hover{transform:translateY(-22px)}
+.tier.feat .tn,.tier.feat .fee{color:var(--grey)}
+.tier.feat .fee{border-color:var(--line)}
+.tier.feat .fee b{color:var(--ink)}
+.tier.feat .for{color:var(--blue)}
+.tier.feat .flag{position:absolute;top:-14px;left:30px;background:var(--hot);color:#fff;font-family:var(--f-m);font-size:11px;font-weight:600;text-transform:uppercase;padding:7px 12px;border-radius:999px;transform:rotate(-3deg)}
+
+/* builder */
+.builder{margin-top:90px;background:var(--white);color:var(--ink);border-radius:32px;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden}
+.b-left{padding:48px}
+.b-left h3{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,3.6vw,52px);line-height:.92;text-transform:uppercase;letter-spacing:-.04em}
+.b-left h3 .s{color:var(--blue)}
+.q{margin-top:32px}
+.q>label,.q>.ql{font-family:var(--f-m);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);display:flex;justify-content:space-between;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14.5px;font-weight:500;cursor:pointer;transition:all .25s}
+.seg span:hover{border-color:var(--ink)}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--hot);height:6px}
+.hrs{font-family:var(--f-d);font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.02em;text-transform:none}
+.b-right{background:var(--blue);color:#fff;padding:48px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.b-right::after{content:"GC";position:absolute;right:-20px;bottom:-60px;font-family:var(--f-d);font-weight:800;font-size:260px;opacity:.1;letter-spacing:-.08em;line-height:1}
+.b-right .rec{font-family:var(--f-d);font-weight:800;font-size:clamp(40px,4vw,60px);line-height:.9;text-transform:uppercase;letter-spacing:-.04em;transition:opacity .3s}
+.b-right .why-rec{color:rgba(255,255,255,.82);font-size:15.5px;max-width:40ch}
+.b-right ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px;position:relative;z-index:1}
+.b-right li::before{content:"+ ";color:var(--lime);font-weight:700}
+.b-right .btn{align-self:flex-start;margin-top:auto;position:relative;z-index:1}
+
+.compare{margin-top:90px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compare>div{border-radius:var(--r);padding:34px}
+.compare .a{border:1px solid var(--line-w)}
+.compare .b{background:var(--hot)}
+.compare h4{font-family:var(--f-d);font-size:26px;text-transform:uppercase;letter-spacing:-.03em;margin-bottom:18px}
+.compare ul{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15.5px}
+.compare .a li{color:rgba(255,255,255,.6)}
+.compare .a li::before{content:"— ";}
+.compare .b li::before{content:"✓ ";font-weight:700}
+
+/* ==========================================================
+   EQUATION (name spin)
+   ========================================================== */
+.eq{text-align:center}
+.eq .line{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,30px);flex-wrap:wrap;font-family:var(--f-d);font-weight:800;text-transform:uppercase;letter-spacing:-.045em;font-size:clamp(40px,7.4vw,120px);line-height:1}
+.eq .op{font-family:var(--f-s);font-style:italic;font-weight:400;color:var(--hot);font-size:.8em;text-transform:none}
+.eq .pill{background:var(--ink);color:#fff;border-radius:999px;padding:.06em .32em .1em}
+.eq .pill.b{background:var(--blue)}
+.eq u.hi{text-decoration:none;color:var(--hot)}
+.eq .pill u.hi{color:var(--lime)}
+.eq-sum{font-family:var(--f-d);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(22px,2.4vw,34px);margin-top:34px}
+.eq-sum .s{color:var(--blue);text-transform:none}
+.eq .def{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:60px;text-align:left}
+.eq .def div{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.eq .def small{font-family:var(--f-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.eq .def b{display:block;font-family:var(--f-s);font-style:italic;font-weight:400;font-size:34px;line-height:1.05;margin:8px 0}
+.eq .def p{font-size:15px;color:var(--grey)}
+
+/* ==========================================================
+   PORTAL DOORS
+   ========================================================== */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.door{border-radius:32px;padding:40px;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .5s var(--spring)}
+.door:hover{transform:translateY(-6px)}
+.door.corp{background:var(--blue);color:#fff}
+.door.cli{background:var(--lilac)}
+.door h3{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,3.5vw,54px);line-height:.9;text-transform:uppercase;letter-spacing:-.045em}
+.door h3 .s{color:var(--hot)}
+.door.corp h3 .s{color:var(--lime)}
+.door ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+.door li{font-size:13.5px;border:1px solid currentColor;border-radius:999px;padding:7px 12px;opacity:.85}
+.door .mini{position:absolute;right:-40px;top:40px;width:280px;transform:rotate(8deg);background:#fff;color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);font-size:12px;transition:transform .6s var(--spring)}
+.door:hover .mini{transform:rotate(3deg) translateY(-8px)}
+.door .mini b{font-family:var(--f-d);font-size:15px;display:block;margin-bottom:10px}
+.mini .bar{height:8px;background:var(--paper-2);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.mini .bar i{display:block;height:100%;background:var(--hot);border-radius:99px}
+.mini .row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-family:var(--f-m);font-size:10.5px}
+.door .content{position:relative;z-index:1;max-width:60%}
+
+/* ==========================================================
+   RESOURCES (index-table style)
+   ========================================================== */
+.res-hero{padding:120px 0 40px}
+.res-hero h1{font-size:clamp(64px,13vw,220px);line-height:.82}
+.res-hero h1 .s{color:var(--hot);display:block;font-size:.5em;line-height:1;margin-left:.1em}
+.filters{position:sticky;top:86px;z-index:20;padding:14px 0;background:linear-gradient(var(--paper) 75%,transparent)}
+.filters .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fgroup{display:flex;gap:6px;flex-wrap:wrap;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px}
+.fgroup button{padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:500;transition:all .25s;white-space:nowrap}
+.fgroup button:hover{background:var(--paper-2)}
+.fgroup button.on{background:var(--ink);color:#fff}
+.fgroup button i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:7px;vertical-align:1px}
+.fsearch{margin-left:auto;position:relative}
+.fsearch input{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:12px 18px;width:240px;font-size:14px}
+.fsearch input:focus{outline:none;border-color:var(--ink)}
+.idx{border-top:2px solid var(--ink);margin-top:20px}
+.idx-row{display:grid;grid-template-columns:150px 1fr 170px 110px 52px;gap:24px;align-items:center;padding:24px 8px;border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:padding .4s var(--ease),background .3s;width:100%;text-align:left}
+.idx-row:hover{padding-left:22px;background:var(--white)}
+.idx-row .ty{font-family:var(--f-m);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-radius:999px;justify-self:start}
+.idx-row h3{font-family:var(--f-d);font-weight:700;font-size:clamp(19px,1.7vw,24px);line-height:1.08;letter-spacing:-.025em}
+.idx-row h3 small{display:block;font-family:var(--f-t);font-weight:400;font-size:14.5px;color:var(--grey);letter-spacing:0;margin-top:6px;line-height:1.45}
+.idx-row .ar{font-size:13.5px;color:var(--grey)}
+.idx-row .dt{font-family:var(--f-m);font-size:12px;color:var(--grey)}
+.idx-row .go{width:44px;height:44px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;transition:all .4s var(--spring)}
+.idx-row .go svg{width:16px;height:16px}
+.idx-row:hover .go{background:var(--hot);color:#fff;transform:rotate(-45deg)}
+.ty-article{background:var(--lilac);color:var(--blue-dk)}
+.ty-blog{background:var(--lime);color:var(--ink)}
+.ty-case{background:var(--hot-lt);color:#A3241A}
+.ty-judgment{background:var(--ink);color:#fff}
+.empty{padding:80px 0;text-align:center;color:var(--grey)}
+.empty b{display:block;font-family:var(--f-d);font-size:34px;color:var(--ink);text-transform:uppercase;letter-spacing:-.03em}
+
+.res-teaser{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcard{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px;min-height:300px;cursor:pointer;transition:transform .5s var(--spring),box-shadow .4s;text-align:left}
+.rcard:hover{transform:translateY(-6px) rotate(.4deg);box-shadow:0 30px 50px -30px rgba(13,13,16,.35)}
+.rcard .ty{font-family:var(--f-m);font-size:11px;font-weight:600;text-transform:uppercase;padding:6px 10px;border-radius:999px;align-self:flex-start}
+.rcard h3{font-family:var(--f-d);font-weight:700;font-size:24px;line-height:1.05;letter-spacing:-.03em}
+.rcard p{font-size:15px;color:var(--grey)}
+.rcard .ft{margin-top:auto;font-family:var(--f-m);font-size:11.5px;color:var(--grey);display:flex;justify-content:space-between}
+
+.subscribe{margin-top:90px;background:var(--hot);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.subscribe h3{font-family:var(--f-d);font-weight:800;font-size:clamp(38px,4.4vw,68px);line-height:.9;text-transform:uppercase;letter-spacing:-.045em}
+.subscribe h3 .s{color:var(--ink)}
+.subscribe form{display:flex;flex-direction:column;gap:10px}
+.subscribe .row{display:flex;background:#fff;border-radius:999px;padding:6px}
+.subscribe input[type=email]{flex:1;border:0;background:none;padding:0 16px;color:var(--ink);min-width:0}
+.subscribe input:focus{outline:none}
+.subscribe .msg{font-size:14px;min-height:20px}
+
+/* modal reader */
+.modal-bg{position:fixed;inset:0;background:rgba(13,13,16,.6);backdrop-filter:blur(6px);z-index:90;opacity:0;pointer-events:none;transition:opacity .35s;display:grid;place-items:center;padding:20px}
+.modal-bg.open{opacity:1;pointer-events:auto}
+.modal{background:var(--paper);border-radius:32px;max-width:760px;width:100%;max-height:88vh;overflow:auto;transform:translateY(30px) scale(.96);transition:transform .5s var(--spring)}
+.modal-bg.open .modal{transform:none}
+.m-top{padding:36px 40px;border-radius:32px 32px 0 0;position:relative}
+.m-top .x{position:absolute;top:22px;right:22px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);font-size:22px;display:grid;place-items:center}
+.m-top h2{font-family:var(--f-d);font-weight:800;font-size:clamp(30px,4vw,46px);line-height:.95;letter-spacing:-.04em;margin:18px 50px 16px 0}
+.m-top .meta{font-family:var(--f-m);font-size:12px;opacity:.75;display:flex;gap:16px;flex-wrap:wrap}
+.m-body{padding:34px 40px 40px}
+.m-body .lede{font-family:var(--f-s);font-size:26px;line-height:1.3}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+.facts div{background:var(--white);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.facts small{font-family:var(--f-m);font-size:10.5px;text-transform:uppercase;color:var(--grey);display:block}
+.facts b{font-size:15px}
+.m-body h4{font-family:var(--f-m);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--hot);margin:28px 0 12px}
+.m-body ol{list-style:none;counter-reset:c;display:flex;flex-direction:column;gap:10px}
+.m-body ol li{counter-increment:c;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.m-body ol li::before{content:counter(c);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--f-m);font-size:12px;display:grid;place-items:center}
+.m-cta{margin-top:30px;background:var(--ink);color:#fff;border-radius:20px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.m-cta b{font-family:var(--f-d);font-size:20px;text-transform:uppercase;letter-spacing:-.02em}
+
+/* ==========================================================
+   PORTALS
+   ========================================================== */
+.portal-hero{padding:120px 0 50px}
+.portal-hero h1{font-size:clamp(56px,10vw,160px)}
+.portal-hero h1 .s{color:var(--blue)}
+.ptabs{display:inline-flex;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px;gap:4px;margin-top:36px}
+.ptabs button{padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:all .3s}
+.ptabs button.on{background:var(--ink);color:#fff}
+.gate{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;margin-top:40px}
+.signin{background:var(--white);border:1px solid var(--line);border-radius:32px;padding:42px;display:flex;flex-direction:column;gap:18px}
+.signin h3{font-family:var(--f-d);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:-.04em;line-height:.95}
+.signin label{font-family:var(--f-m);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--grey);display:flex;flex-direction:column;gap:8px}
+.signin input{font-family:var(--f-t);font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--paper)}
+.signin input:focus{outline:none;border-color:var(--blue)}
+.signin .alt{display:flex;justify-content:space-between;font-size:13.5px;color:var(--grey)}
+.signin .alt a{text-decoration:underline}
+.signin .note{font-size:13px;color:var(--grey);background:var(--paper);border-radius:12px;padding:12px 14px}
+.signin .msg{font-size:14px;color:var(--blue);min-height:20px}
+.gate-side{border-radius:32px;padding:42px;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden}
+.gate-side.corp{background:var(--blue);color:#fff}
+.gate-side.cli{background:var(--lilac)}
+.gate-side h3{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,3.4vw,48px);line-height:.92;text-transform:uppercase;letter-spacing:-.04em}
+.feat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat-list div{border-radius:16px;padding:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.gate-side.cli .feat-list div{background:rgba(255,255,255,.6);border-color:rgba(13,13,16,.08)}
+.feat-list b{display:block;font-size:15px;margin-bottom:2px}
+.feat-list span{font-size:13.5px;opacity:.8}
+.gate-side .btn{align-self:flex-start;margin-top:auto}
+
+/* dashboard */
+.dash{margin-top:40px;background:var(--white);border:1px solid var(--line);border-radius:32px;overflow:hidden;display:none}
+.dash.open{display:grid;grid-template-columns:230px 1fr;animation:vin .5s var(--ease)}
+.dside{background:var(--ink);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:4px}
+.dside .who{display:flex;gap:10px;align-items:center;padding:0 8px 22px;border-bottom:1px solid var(--line-w);margin-bottom:14px}
+.dside .av{width:38px;height:38px;border-radius:12px;background:var(--hot);display:grid;place-items:center;font-family:var(--f-d);font-weight:800}
+.dside .who b{font-size:14px;display:block;line-height:1.2}
+.dside .who small{font-size:11.5px;color:var(--grey-2)}
+.dside a{padding:10px 12px;border-radius:12px;font-size:14px;color:rgba(255,255,255,.72);display:flex;justify-content:space-between}
+.dside a.on,.dside a:hover{background:rgba(255,255,255,.08);color:#fff}
+.dside a em{font-style:normal;font-family:var(--f-m);font-size:11px;background:var(--hot);color:#fff;border-radius:99px;padding:1px 7px}
+.dside .demo{margin-top:auto;font-family:var(--f-m);font-size:10px;letter-spacing:.06em;color:var(--grey-2);padding:12px 8px 0;border-top:1px solid var(--line-w);text-transform:uppercase}
+.dmain{padding:30px;background:var(--paper);display:flex;flex-direction:column;gap:14px;min-width:0}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.dtop h3{font-family:var(--f-d);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:-.04em;line-height:1}
+.dtop p{color:var(--grey);font-size:14px}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.w{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
+.w h5{font-family:var(--f-m);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--grey);margin-bottom:12px;display:flex;justify-content:space-between;font-weight:400}
+.w.span2{grid-column:span 2}.w.span3{grid-column:span 3}
+.kpi b{font-family:var(--f-d);font-weight:800;font-size:44px;letter-spacing:-.04em;line-height:1}
+.kpi b small{font-size:18px;color:var(--grey)}
+.meter{height:12px;background:var(--paper-2);border-radius:99px;overflow:hidden;margin-top:14px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--hot));border-radius:99px;width:0;transition:width 1.4s var(--ease)}
+.kpi p{font-size:13px;color:var(--grey);margin-top:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td{padding:11px 6px;border-top:1px solid var(--line);vertical-align:middle}
+.tbl tr:first-child td{border-top:0}
+.tbl .m{font-family:var(--f-m);font-size:11.5px;color:var(--grey)}
+.st{font-family:var(--f-m);font-size:10.5px;font-weight:600;text-transform:uppercase;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.st.g{background:#DDF6E8;color:#11713E}.st.a{background:var(--hot-lt);color:#A3241A}.st.b{background:var(--lilac);color:var(--blue-dk)}.st.k{background:var(--ink);color:#fff}
+.cal{display:flex;flex-direction:column;gap:8px}
+.cal div{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+.cal .dd{background:var(--paper);border-radius:12px;text-align:center;padding:6px 0;font-family:var(--f-m);font-size:10px;text-transform:uppercase;color:var(--grey)}
+.cal .dd b{display:block;font-family:var(--f-d);font-size:20px;color:var(--ink);line-height:1}
+.cal span{font-size:14px;line-height:1.3}
+.cal small{display:block;font-size:12px;color:var(--grey)}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:8px}
+.timeline div{position:relative;padding-top:30px;font-size:13px;padding-right:10px}
+.timeline div::before{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:var(--paper-2)}
+.timeline div::after{content:"";position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;background:var(--white);border:3px solid var(--paper-2)}
+.timeline .done::before{background:var(--blue)}
+.timeline .done::after{background:var(--blue);border-color:var(--blue)}
+.timeline .now::before{background:linear-gradient(90deg,var(--hot) 40%,var(--paper-2) 40%)}
+.timeline .now::after{background:var(--hot);border-color:var(--hot-lt);box-shadow:0 0 0 6px rgba(217,52,37,.18)}
+.timeline b{display:block;font-size:14px}
+.timeline small{color:var(--grey);font-family:var(--f-m);font-size:11px}
+.msgs{display:flex;flex-direction:column;gap:10px}
+.bubble{background:var(--paper);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;max-width:90%}
+.bubble.me{background:var(--blue);color:#fff;border-radius:16px 16px 4px 16px;align-self:flex-end}
+.bubble small{display:block;font-family:var(--f-m);font-size:10px;opacity:.65;margin-top:4px}
+.qa{display:flex;flex-direction:column;gap:8px}
+.qa button{text-align:left;padding:12px 14px;border-radius:14px;background:var(--paper);font-size:14px;font-weight:500;display:flex;justify-content:space-between;transition:background .25s}
+.qa button:hover{background:var(--lilac)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-size:14px;z-index:120;transition:transform .5s var(--spring);box-shadow:0 20px 40px -10px rgba(0,0,0,.4)}
+.toast.show{transform:translate(-50%,0)}
+
+/* ==========================================================
+   ABOUT / CONTACT
+   ========================================================== */
+.about-top{padding:120px 0 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end}
+.about-top h1{font-size:clamp(56px,9vw,150px)}
+.about-top h1 .s{color:var(--hot)}
+.hats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hat{border-radius:var(--r);padding:28px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--spring)}
+.hat:hover{transform:rotate(-1.5deg) translateY(-6px)}
+.hat small{font-family:var(--f-m);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.hat b{font-family:var(--f-d);font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:-.04em;line-height:.95;display:block}
+.hat p{font-size:14.5px;margin-top:10px;opacity:.85}
+.bio{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;margin-top:100px}
+.bio-fig{position:relative;border-radius:32px;background:radial-gradient(60% 50% at 50% 35%,#fff,var(--lilac) 80%);overflow:hidden;aspect-ratio:4/5}
+.bio-fig figure{position:absolute;inset:4% 0 0}
+.bio-fig img{width:100%;height:100%;object-fit:contain;object-position:50% 0;mix-blend-mode:multiply}
+.bio-fig .sticker{position:absolute}
+.giant-tag{font-family:var(--f-s);font-style:italic;color:var(--hot);text-align:center;font-size:clamp(30px,5vw,80px);line-height:1;margin-top:.5em}
+.bio .q{font-family:var(--f-s);font-style:italic;font-size:clamp(30px,3vw,44px);line-height:1.12;margin:0}
+.bio .q em{color:var(--blue)}
+.bio p{font-size:18px;margin-bottom:18px;color:#2A2A30}
+
+.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px;padding-top:120px}
+.c-side{background:var(--ink);color:#fff;border-radius:32px;padding:44px;display:flex;flex-direction:column;gap:20px}
+.c-side h1{font-size:clamp(52px,6vw,96px)}
+.c-side h1 .s{color:var(--hot)}
+.c-side dl{margin-top:auto;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:15px}
+.c-side dt{font-family:var(--f-m);font-size:11px;text-transform:uppercase;color:var(--grey-2);padding-top:3px}
+.cform{background:var(--white);border:1px solid var(--line);border-radius:32px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cform .full{grid-column:1/-1}
+.cform label{font-family:var(--f-m);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--grey);display:flex;flex-direction:column;gap:8px}
+.cform input,.cform select,.cform textarea{font-family:var(--f-t);font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--paper)}
+.cform textarea{min-height:120px;resize:vertical}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--ink)}
+.cform .sub{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cform .sub p{font-size:13px;color:var(--grey);max-width:38ch}
+.done{grid-column:1/-1;text-align:center;padding:60px 0}
+.done b{font-family:var(--f-d);font-weight:800;font-size:48px;text-transform:uppercase;letter-spacing:-.04em;display:block}
+
+/* footer */
+footer{margin-top:clamp(90px,10vw,140px);background:var(--ink);color:#fff;border-radius:48px 48px 0 0;padding:70px 0 30px;overflow:hidden}
+.f-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid var(--line-w)}
+.f-top h3{font-family:var(--f-d);font-weight:800;font-size:clamp(36px,4.6vw,72px);line-height:.9;text-transform:uppercase;letter-spacing:-.045em;max-width:12ch}
+.f-top h3 .s{color:var(--hot)}
+.f-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:46px 0}
+.f-cols h5{font-family:var(--f-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-2);margin-bottom:14px;font-weight:400}
+.f-cols ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.f-cols a:hover{color:var(--hot)}
+.giant{font-family:var(--f-d);font-weight:800;font-size:clamp(60px,15.6vw,250px);line-height:.8;letter-spacing:-.06em;white-space:nowrap;text-align:center;margin-top:10px}
+.giant b{color:var(--hot)}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--grey-2);margin-top:30px}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+/* ---------- pay an invoice ---------- */
+.pay .c-side{background:var(--blue)}
+.pay .c-side h1 .s{color:var(--lime)}
+.pay-warn{border-top:1px solid var(--line-w);padding-top:16px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.78);max-width:46ch}
+.pay-warn b{color:#fff;font-weight:600}
+.pv{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--ink);background:var(--paper-2);border-radius:14px;padding:14px 16px}
+.inv-head,.inv-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 44px;gap:10px;align-items:center}
+.inv-head{font-family:var(--f-m);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--grey)}
+.inv-rows{display:grid;gap:10px;margin-top:8px}
+.cform .inv-row input{width:100%}
+.inv-row .inv-no{text-transform:uppercase}
+.inv-row .amt{position:relative}
+.inv-row .amt input{padding-left:52px;text-align:right;font-variant-numeric:tabular-nums}
+.inv-row .amt span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--grey)}
+.inv-x{width:44px;height:44px;border:0;font-size:22px;line-height:1;color:var(--grey);background:none;cursor:pointer}
+.inv-x:hover{color:var(--hot)}
+.inv-x:disabled{visibility:hidden}
+.inv-add{margin-top:14px;font-size:14.5px;font-weight:500;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.inv-add:hover{text-decoration-color:var(--ink)}
+.cform .err{grid-column:1/-1;color:var(--hot);font-size:13.5px;min-height:0}
+.cform input[aria-invalid=true]{border-color:var(--hot)}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px}
+.cform .pm label{position:relative;display:block;text-transform:none;letter-spacing:0;font-family:var(--f-t);color:var(--ink);font-size:15px;font-weight:500;padding-left:30px;cursor:pointer}
+.pm label small{display:block;color:var(--grey);font-size:13.5px;font-weight:400;line-height:1.45;margin-top:4px}
+.pm input{position:absolute;left:0;top:2px;accent-color:var(--ink);width:18px;height:18px;margin:0}
+.pay-total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:18px;font-size:15px;color:var(--grey)}
+.pay-total b{font-family:var(--f-t);font-weight:600;font-size:22px;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cform .ok{flex-direction:row;align-items:flex-start;gap:12px;text-transform:none;letter-spacing:0;font-family:var(--f-t);font-size:14px;color:var(--ink)}
+.cform .ok input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none;padding:0}
+.paid{grid-column:1/-1;padding:40px 0;text-align:left}
+.paid h3{font-family:var(--f-d);font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;margin-bottom:10px}
+.paid table{width:100%;border-collapse:collapse;margin:22px 0;font-size:15px}
+.paid td{padding:10px 0;border-bottom:1px solid var(--line)}
+.paid td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.paid .mono{font-family:var(--f-m)}
+@media (max-width:640px){.pm{grid-template-columns:1fr}.inv-head,.inv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}}
+@media (max-width:1180px){
+  .links a.l{padding:9px 10px;font-size:14px}
+  .logo .wm small{display:none}
+}
+@media (max-width:1060px){
+  .burger{display:inline-flex}
+  .links{position:fixed;top:84px;left:var(--gut);right:var(--gut);background:var(--white);border:1px solid var(--line);border-radius:28px;flex-direction:column;align-items:stretch;padding:14px;gap:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.3);transform:translateY(-10px) scale(.98);opacity:0;pointer-events:none;transition:all .35s var(--spring)}
+  .links.open{transform:none;opacity:1;pointer-events:auto}
+  .links a.l{font-family:var(--f-d);font-size:22px;font-weight:700;padding:12px 16px;text-transform:uppercase;letter-spacing:-.03em}
+  .links .btn,.links .portal-btn{margin:6px 0 0;justify-content:center;padding:14px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-card{justify-self:center;margin:50px 0 20px;width:min(70%,300px)}
+  .hero-sub{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .t1,.t2{grid-column:span 2;grid-row:auto}
+  .t3,.t4,.t5,.t6,.t7,.t8{grid-column:span 1}
+  .room-grid{grid-template-columns:1fr}
+  .room{aspect-ratio:4/4.4;max-width:560px;width:100%;margin:0 auto}
+  .why{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:1fr}
+  .tier.feat{transform:none}.tier.feat:hover{transform:translateY(-8px)}
+  .builder,.compare,.doors,.gate,.subscribe,.about-top,.bio,.contact{grid-template-columns:1fr}
+  .eq .def{grid-template-columns:1fr}
+  .res-teaser{grid-template-columns:1fr 1fr}
+  .dash.open{grid-template-columns:1fr}
+  .dside{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .dside .who{border:0;margin:0;padding:0 12px 0 0}
+  .dside .demo{display:none}
+  .dgrid{grid-template-columns:1fr 1fr}
+  .w.span3{grid-column:span 2}
+  .hats{grid-template-columns:1fr 1fr}
+  .idx-row{grid-template-columns:120px 1fr 44px}
+  .idx-row .ar,.idx-row .dt{display:none}
+  .door .content{max-width:100%}
+  .door .mini{position:relative;right:auto;top:auto;margin-top:20px;transform:rotate(2deg);width:100%;max-width:300px}
+  .f-cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .navbar{padding-left:14px}
+  .logo .wm{font-size:18px}
+  .hero{padding-top:130px;border-radius:0 0 32px 32px}
+  .hero h1{font-size:17vw}
+  .st1{left:-18%}.st3{left:-22%}.st2{right:-14%}
+  .spin{width:96px;height:96px;top:-40px;right:-30px}
+  .marquee span{font-size:16px;padding:14px 18px}
+  .t3,.t4,.t5,.t6,.t7,.t8{grid-column:span 2}
+  .st5{right:-16%}.st6{left:-20%}
+  .tile .ghost{font-size:120px}
+  .ret{border-radius:32px}
+  .b-left,.b-right,.subscribe,.signin,.gate-side,.cform,.c-side,.door{padding:28px}
+  .why{grid-template-columns:1fr}
+  .res-teaser{grid-template-columns:1fr}
+  .dgrid{grid-template-columns:1fr}
+  .w.span2,.w.span3{grid-column:auto}
+  .timeline{grid-template-columns:1fr;gap:14px}
+  .timeline div{padding:0 0 0 32px}
+  .timeline div::before{top:0;bottom:-14px;left:8px;width:3px;height:auto;right:auto}
+  .feat-list{grid-template-columns:1fr}
+  .hats{grid-template-columns:1fr}
+  .cform{grid-template-columns:1fr}
+  .idx-row{grid-template-columns:1fr 44px;gap:12px}
+  .idx-row .ty{grid-column:1/-1}
+  .idx-row h3{grid-column:1}
+  .fsearch{margin-left:0;width:100%}.fsearch input{width:100%}
+  .filters{position:static}
+  .m-top,.m-body{padding-left:24px;padding-right:24px}
+  .f-cols{grid-template-columns:1fr}
+  .subscribe .row{flex-direction:column;border-radius:20px;gap:6px}
+  .subscribe input[type=email]{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .row>span{transform:none}
+  .hero h1 .hl::after{transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- New mark: an "L" built as a solid corner block, cut by a vermilion slash — law, then the leap. -->
+    <symbol id="mk" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#0D0D10"/>
+      <path d="M13 11h7v19h15v7H13z" fill="#fff"/>
+      <path d="M27 31 L38 10" stroke="#D93425" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ar" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="nav-shell">
+  <nav class="navbar" aria-label="Primary">
+    <a href="#home" class="logo" aria-label="Lex Synovate home">
+      <svg><use href="#mk"/></svg>
+      <span class="wm">Lex Synovate<sup>™</sup><small>Let’s Synovate™</small></span>
+    </a>
+    <div class="links" id="links">
+      <a class="l" href="#practice" data-r="home">Practice</a>
+      <a class="l" href="#retainers" data-r="retainers">GC Retainers</a>
+      <a class="l" href="#resources" data-r="resources">Resources</a>
+      <a class="l" href="#about" data-r="about">About</a>
+      <a class="l" href="#pay" data-r="pay">Payments</a>
+      <a class="portal-btn" href="#portals" data-r="portals"><i></i>Portals</a>
+      <a class="btn b-hot" href="#contact">Book a call <svg><use href="#ar"/></svg></a>
+    </div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="links">MENU</button>
+  </nav>
+</div>
+
+<!-- ======================================================
+     HOME
+     ====================================================== -->
+<main class="view" data-v="home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag" style="color:#fff"><span class="pip"></span>Litigation · General Counsel · Forensic · Tax · AML</span>
+        <h1 class="d">
+          <span class="row"><span>Law.</span></span>
+          <span class="row"><span><span class="hl">Synergy.</span></span></span>
+          <span class="row"><span><span class="s">&amp; innovation.</span></span></span>
+        </h1>
+      </div>
+    </div>
+    <div class="wrap hero-sub">
+      <div>
+        <p class="big-p">Sheldon Mycoo is an Attorney-at-Law whose practice brings litigation, general counsel, tax, financial-crime and forensic perspectives into the same conversation. He represents clients in disputes and supports businesses as they make consequential decisions.</p>
+        <div class="ctas">
+          <a class="btn b-hot" href="#retainers">Retain your general counsel <svg><use href="#ar"/></svg></a>
+          <a class="btn b-white" href="#contact">Book a consultation</a>
+        </div>
+        <div class="proof">
+          <div><b>T&amp;T</b><span>Attorney-at-Law, called in Trinidad and Tobago</span></div>
+          <div><b>Allum</b><span>Attached to Allum Chambers</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <svg class="spin" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="58" fill="#F4B728"/>
+          <path id="cp" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/>
+          <text><textPath href="#cp">Let’s Synovate ✳ Let’s Synovate ✳ </textPath></text>
+          <path d="M50 70 L70 50 M58 50h12v12" stroke="#0D0D10" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="sticker st1">Litigation</span>
+        <span class="sticker st2">Tax Advisory</span>
+        <span class="sticker st3">Certified AML Consultant</span>
+        <span class="sticker st4">General Counsel</span>
+        <span class="sticker st5">Forensic Accounting</span>
+        <span class="sticker st6">Certified Fraud Examiner</span>
+        <div class="photo">
+          <img src="assets/sheldon-mycoo.webp" alt="Sheldon Mycoo, Principal of Lex Synovate">
+          <span class="nameplate"><b>Sheldon Mycoo</b>Principal · Lex Synovate</span>
+        </div>
+      </div>
+    </div>
+    <div style="height:60px"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+  <section class="sec" id="practice">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="rv"><span class="tag"><span class="pip"></span>Eight disciplines</span>
+          <h2 class="d">One <span class="s">counsel.</span><br>Eight angles.</h2></div>
+        <p class="rv dl1">We start in the courtroom and the boardroom. Everything else, from forensic accounting to tax to AML, is there so legal, commercial and compliance considerations can be addressed together.</p>
+      </div>
+      <div class="bento" id="bento"></div>
+    </div>
+  </section>
+
+  <section class="sec rooms" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="rv"><span class="tag"><span class="pip"></span>Two rooms</span>
+          <h2 class="d">Same counsel. <span class="s">Either side</span><br>of the table.</h2></div>
+        <p class="rv dl1">The attorney who represents you in a dispute and the general counsel who helps you plan ahead are the same person. That is the synergy.</p>
+      </div>
+      <div class="room-grid">
+        <a class="room court rv" href="#resources?area=lit">
+          <span class="room-word" aria-hidden="true">Court</span>
+          <img src="assets/sheldon-mycoo-court.webp" alt="Sheldon Mycoo in barrister’s robes, presenting in court" loading="lazy">
+          <div class="room-info">
+            <span class="tag"><span class="pip"></span>In the courtroom</span>
+            <h3>Argue it. <span class="s">Prove it.</span></h3>
+            <div class="room-chips"><span>Litigation</span><span>Fraud investigations</span><span>Forensic evidence</span><span>Tax appeals</span></div>
+          </div>
+        </a>
+        <a class="room board rv dl1" href="#retainers">
+          <span class="room-word" aria-hidden="true">Board</span>
+          <img src="assets/sheldon-mycoo.webp" alt="Sheldon Mycoo in a navy suit" loading="lazy">
+          <div class="room-info">
+            <span class="tag"><span class="pip"></span>In the boardroom</span>
+            <h3>Advise it. <span class="s">Prevent it.</span></h3>
+            <div class="room-chips"><span>GC retainers</span><span>Governance</span><span>AML programmes</span><span>Tax structuring</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ret" id="retainerHome"></section>
+
+  <section class="sec eq">
+    <div class="wrap">
+      <span class="tag rv"><span class="pip"></span>The name, decoded</span>
+      <div class="line rv dl1" style="margin-top:30px">
+        <span class="pill">Lex</span><span class="op">+</span><span><u class="hi">Syn</u>ergy</span><span class="op">+</span><span class="pill b">Inn<u class="hi">ovat</u>ion</span>
+      </div>
+      <p class="eq-sum rv dl2">Lex Synovate <span class="s">— let’s synovate.</span></p>
+      <div class="def">
+        <div class="rv"><small>Lex · Latin, noun</small><b>The law.</b><p>The basis for everything we do, from the courtroom to the boardroom.</p></div>
+        <div class="rv dl1"><small>Synergy · noun</small><b>Greater together.</b><p>Litigation, general counsel, tax and AML perspectives working as one, so legal, commercial and compliance considerations are addressed together.</p></div>
+        <div class="rv dl2"><small>Innovation · noun</small><b>What comes next.</b><p>Retainers, structures and compliance programmes designed around how your business actually runs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="rv"><span class="tag"><span class="pip"></span>Client access</span>
+          <h2 class="d">Your matters. <span class="s">In one place.</span></h2></div>
+        <p class="rv dl1">Client-access portal preview: one view for retained businesses, one for individual clients, showing how status, documents and next steps will be shared. Client sign-in is not active on this site.</p>
+      </div>
+      <div class="doors">
+        <a class="door corp rv" href="#portals?p=corp">
+          <div class="content">
+            <span class="tag"><span class="pip"></span>For retained businesses</span>
+            <h3 style="margin-top:18px">Corporate<br><span class="s">retainer</span> portal</h3>
+            <ul><li>Retainer scope</li><li>Matters</li><li>Compliance calendar</li><li>Board pack vault</li></ul>
+          </div>
+          <span class="btn b-white">Enter portal <svg><use href="#ar"/></svg></span>
+          <div class="mini" aria-hidden="true"><b>Retainer · preview</b>Work in progress<div class="bar"><i style="width:68%"></i></div>
+            <div class="row"><span>Open matters</span><span>4</span></div><div class="row"><span>Next filing</span><span>In 12 days</span></div><div class="row"><span>Board pack</span><span>Ready</span></div></div>
+        </a>
+        <a class="door cli rv dl1" href="#portals?p=client">
+          <div class="content">
+            <span class="tag"><span class="pip"></span>For individual clients</span>
+            <h3 style="margin-top:18px">Client<br><span class="s">matter</span> portal</h3>
+            <ul><li>Matter status</li><li>Messages</li><li>Documents to sign</li><li>Appointments</li></ul>
+          </div>
+          <span class="btn b-ink">Enter portal <svg><use href="#ar"/></svg></span>
+          <div class="mini" aria-hidden="true"><b>Your matter</b>Progress<div class="bar"><i style="width:60%;background:var(--blue)"></i></div>
+            <div class="row"><span>Stage</span><span>Objection filed</span></div><div class="row"><span>To sign</span><span>1 document</span></div><div class="row"><span>Next call</span><span>Thu 10:00</span></div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="rv"><span class="tag"><span class="pip"></span>Resources</span>
+          <h2 class="d">Fresh <span class="s">from the desk.</span></h2></div>
+        <a class="btn b-ink rv dl1" href="#resources">Open the library <svg><use href="#ar"/></svg></a>
+      </div>
+      <div class="res-teaser" id="teaser"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================================================
+     RETAINERS
+     ====================================================== -->
+<main class="view" data-v="retainers">
+  <section style="padding:120px 0 60px">
+    <div class="wrap">
+      <span class="tag"><span class="pip"></span>General Counsel Retainers</span>
+      <h1 class="d" style="font-size:clamp(56px,11vw,180px);margin-top:18px">Legal <span class="s" style="color:var(--hot)">judgment,</span><br>where decisions<br>are <span class="s" style="color:var(--blue)">made.</span></h1>
+    </div>
+  </section>
+  <section class="sec ret" id="retainerFull" style="padding-top:clamp(70px,8vw,110px)"></section>
+</main>
+
+<!-- ======================================================
+     RESOURCES
+     ====================================================== -->
+<main class="view" data-v="resources">
+  <section class="res-hero">
+    <div class="wrap">
+      <span class="tag"><span class="pip"></span>Resources · Library</span>
+      <h1 class="d" style="margin-top:18px">The Index<span class="s">Practical legal and commercial insight is being prepared.</span></h1>
+      <p class="big-p" style="margin-top:22px;max-width:46ch">The Lex Synovate library will bring together practical commentary on disputes, governance, tax, AML, regulation and cross-border business.</p>
+    </div>
+  </section>
+  <div class="filters">
+    <div class="wrap">
+      <div class="fgroup" id="fType" aria-label="Filter by type"></div>
+      <div class="fgroup" id="fArea" aria-label="Filter by discipline"></div>
+      <label class="fsearch"><span class="sr">Search</span><input id="q" type="search" placeholder="Search the index…"></label>
+    </div>
+  </div>
+  <section style="padding-bottom:20px">
+    <div class="wrap">
+      <div class="idx" id="idx"></div>
+      <div class="subscribe">
+        <div><span class="tag"><span class="pip" style="background:var(--ink)"></span>The Synovate Brief</span>
+          <h3 style="margin-top:16px">The Synovate <span class="s">Brief.</span></h3>
+          <p style="margin-top:14px;max-width:40ch">Legal and regulatory developments and practical guidance in one short email.</p></div>
+        <form id="sub" novalidate>
+          <div class="row"><label class="sr" for="se">Email</label><input id="se" type="email" placeholder="you@company.com"><button class="btn b-ink" type="submit">Subscribe</button></div>
+          <div class="msg" id="smsg" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================================================
+     PORTALS
+     ====================================================== -->
+<main class="view" data-v="portals">
+  <section class="portal-hero">
+    <div class="wrap">
+      <span class="tag"><span class="pip" style="background:#20C26B"></span>Client-access portal preview</span>
+      <h1 class="d" style="margin-top:18px">The <span class="s">portals.</span></h1>
+      <div class="ptabs" role="tablist">
+        <button role="tab" data-p="corp" class="on">Corporate Retainer Portal</button>
+        <button role="tab" data-p="client">Client Portal</button>
+      </div>
+      <div id="portalBody"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================================================
+     ABOUT
+     ====================================================== -->
+<main class="view" data-v="about">
+  <div class="wrap">
+    <section class="about-top">
+      <div><span class="tag"><span class="pip"></span>About</span>
+        <h1 class="d" style="margin-top:18px">Six perspectives.<br><span class="s">One</span> advisor.</h1></div>
+      <p class="big-p" style="color:var(--grey)">Sheldon Mycoo founded Lex Synovate so that courtroom, boardroom, tax and compliance questions could be addressed in the same conversation. He is an Attorney-at-Law, called in Trinidad and Tobago and attached to Allum Chambers.</p>
+    </section>
+    <div class="hats hats6">
+      <div class="hat rv" style="background:var(--ink);color:#fff"><small>01 · Advocacy</small><div><b>Litigation</b><p>Represents clients in commercial, tax and regulatory disputes, in court and at the negotiating table.</p></div></div>
+      <div class="hat rv dl1" style="background:var(--hot);color:#fff"><small>02 · Leadership</small><div><b>General Counsel</b><p>Provides attorney-led legal support on retainer to boards and executive teams.</p></div></div>
+      <div class="hat rv dl2" style="background:var(--lilac)"><small>03 · Tax</small><div><b>Tax Advisory &amp; Disputes</b><p>Handles tax advisory, planning and disputes for companies and private clients.</p></div></div>
+      <div class="hat rv dl3" style="background:var(--lime)"><small>04 · Financial crime</small><div><b>Certified AML Consultant</b><p>Designs AML programmes, runs risk assessments and training, and supports remediation.</p></div></div>
+      <div class="hat rv" style="background:var(--blue);color:#fff"><small>05 · Investigation</small><div><b>Certified Fraud Examiner</b><p>Investigates suspected fraud, interviews, traces assets and prepares findings for boards, regulators and, where required, appropriate proceedings.</p></div></div>
+      <div class="hat rv dl1" style="background:var(--white);border:1px solid var(--line)"><small>06 · Numbers</small><div><b>Forensic Accounting</b><p>Runs forensic audits, reconstructs transactions and quantifies loss, and presents the evidence in disputes.</p></div></div>
+    </div>
+    <section class="bio">
+      <div>
+      <div class="bio-fig rv">
+        <figure><img src="assets/sheldon-mycoo.webp" alt="Sheldon Mycoo, full-length portrait" loading="lazy"></figure>
+        <span class="sticker" style="background:var(--hot);color:#fff;top:12%;left:4%;transform:rotate(-6deg)">Litigation</span>
+        <span class="sticker" style="background:var(--lime);top:30%;right:2%;transform:rotate(5deg)">General Counsel</span>
+        <span class="sticker" style="background:var(--ink);color:#fff;bottom:18%;left:0;transform:rotate(3deg)">Certified AML Consultant</span>
+        <span class="sticker" style="background:var(--blue);color:#fff;bottom:40%;right:4%;transform:rotate(-4deg)">Certified Fraud Examiner</span>
+      </div>
+      <p class="q rv" style="margin-top:28px">“Most legal problems don’t respect the borders between specialisms, so <em>neither do we</em>.”<br><span style="font-family:var(--f-m);font-style:normal;font-size:12px;color:var(--grey);letter-spacing:.06em;text-transform:uppercase">The Lex Synovate approach</span></p>
+      </div>
+      <div>
+        <p class="rv">A Certified AML Consultant and Certified Fraud Examiner, Sheldon Mycoo brings litigation, tax advisory and tax disputes, AML and financial-crime advisory, and forensic accounting and fraud-investigation services into one practice, advising businesses, individuals and institutions.</p>
+        <p class="rv dl1">His work moves between the courtroom and the boardroom. He represents clients in disputes, supports the design of compliance frameworks, and acts as retained general counsel to organisations that want continuing legal judgment alongside their leadership team.</p>
+        <p class="rv dl2"><a class="btn b-ink" href="#contact">Work with Sheldon <svg><use href="#ar"/></svg></a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ======================================================
+     PAY AN INVOICE
+     ====================================================== -->
+<main class="view" data-v="pay">
+  <div class="wrap contact pay">
+    <div class="c-side">
+      <span class="tag" style="color:#fff"><span class="pip" style="background:var(--lime)"></span>Payments</span>
+      <h1 class="d">Pay an <span class="s">invoice.</span></h1>
+      <p style="color:rgba(255,255,255,.8)">Enter the invoice number and amount exactly as they appear on your Lex Synovate invoice. The number is at the top of each invoice and in the email it came with. You can settle more than one invoice in a single payment.</p>
+      <p class="pay-warn"><b>Before you transfer money:</b> our bank details do not change by email. If you receive a message saying they have, call us on [phone number] before paying.</p>
+      <dl><dt>Accounts</dt><dd>[accounts email address]</dd><dt>Phone</dt><dd>[phone number]</dd></dl>
+    </div>
+    <form class="cform" id="payform" novalidate>
+      <div class="pv" role="note">Preview only. Online payment is not active on this site and nothing will be charged.</div>
+      <div class="full">
+        <div class="inv-head"><span>Invoice number</span><span>Amount due</span><span></span></div>
+        <div class="inv-rows" id="invRows"></div>
+        <button type="button" class="inv-add" id="invAdd">Add another invoice</button>
+      </div>
+      <label>Currency
+        <select id="payCur"><option value="TTD">TTD — Trinidad and Tobago dollar</option><option value="USD">USD — US dollar</option></select>
+      </label>
+      <label>PO or reference<input id="payRef" placeholder="Optional"></label>
+      <label>Name on the account<input id="payName" required autocomplete="name"></label>
+      <label>Email for your receipt<input id="payEmail" type="email" required autocomplete="email"></label>
+      <div class="full">
+        <span style="font-family:var(--f-m);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--grey)">Payment method</span>
+        <div class="pm" role="radiogroup" aria-label="Payment method">
+          <label><input type="radio" name="pm" value="card" checked>Card<small>You’ll enter your card details on the payment provider’s page, not on this site.</small></label>
+          <label><input type="radio" name="pm" value="transfer">Bank transfer<small>Let us know you’ve paid. Use the invoice number as the transfer reference.</small></label>
+        </div>
+      </div>
+      <div class="pay-total"><span>Total for <span id="payCount">1 invoice</span></span><b id="payTotal">TTD 0.00</b></div>
+      <label class="full ok"><input type="checkbox" id="payOk" required><span>The invoice numbers and amounts above match my invoice(s).</span></label>
+      <p class="err" id="payErr" role="alert"></p>
+      <div class="sub"><p>Payments are applied to the invoice numbers you enter. If something doesn’t match, our accounts team will contact you before applying it.</p><button class="btn b-hot" type="submit" id="payBtn">Continue to payment <svg><use href="#ar"/></svg></button></div>
+      <p class="full" style="font-size:13px;color:var(--grey)">We use the information you provide to process and confirm your payment. See our Privacy Notice for further information.</p>
+    </form>
+  </div>
+</main>
+
+<!-- ======================================================
+     CONTACT
+     ====================================================== -->
+<main class="view" data-v="contact">
+  <div class="wrap contact">
+    <div class="c-side">
+      <span class="tag" style="color:#fff"><span class="pip"></span>Book a consultation</span>
+      <h1 class="d">Let’s <span class="s">synovate.</span></h1>
+      <p style="color:rgba(255,255,255,.72)">Tell us what you would like to discuss. Our administrative team will coordinate an initial response and, where appropriate, arrange a consultation with Sheldon.</p>
+      <dl><dt>Email</dt><dd>[email address]</dd><dt>Phone</dt><dd>[phone number]</dd><dt>Chambers</dt><dd>Allum Chambers</dd><dt>Office</dt><dd>[office address], Trinidad and Tobago</dd><dt>Hours</dt><dd>Mon–Fri · by appointment</dd></dl>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <label>Name<input required autocomplete="name"></label>
+      <label>Organisation<input autocomplete="organization"></label>
+      <label>Email<input type="email" required autocomplete="email"></label>
+      <label>Phone<input type="tel" autocomplete="tel"></label>
+      <label class="full">I’m interested in
+        <select id="interest">
+          <option>A general counsel retainer</option>
+          <option>Litigation / a dispute</option>
+          <option>Forensic audit / fraud investigation</option>
+          <option>Tax advice</option>
+          <option>AML &amp; financial crime compliance</option>
+          <option>Corporate &amp; commercial work</option>
+          <option>Regulatory &amp; governance</option>
+          <option>Cross-border &amp; global mobility</option>
+        </select>
+      </label>
+      <label class="full">Tell us more<textarea id="cmsg" placeholder="Please don’t include highly sensitive details at this stage."></textarea></label>
+      <p class="full" style="font-size:14px;line-height:1.5;color:var(--ink);background:var(--paper-2);border-radius:14px;padding:14px 16px">Please do not send confidential documents, detailed facts or urgent deadlines through this form until we confirm that we can act.</p>
+      <div class="sub"><p>Submitting this form does not create an attorney–client relationship. That relationship begins only when we confirm in writing that we can act for you.</p><button class="btn b-hot" type="submit">Send enquiry <svg><use href="#ar"/></svg></button></div>
+      <p class="full" style="font-size:13px;color:var(--grey)">We use the information you provide to respond to your enquiry. See our Privacy Notice for further information.</p>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <h3>Retain <span class="s">counsel</span> before pressure arrives.</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-self:end"><a class="btn b-hot" href="#retainers">Explore retainers <svg><use href="#ar"/></svg></a><a class="btn b-line" href="#portals">Portal preview</a></div>
+    </div>
+    <div class="f-cols">
+      <div><h5>Disciplines</h5><ul id="fDisc"></ul></div>
+      <div><h5>Retainers</h5><ul><li><a href="#retainers">Counsel on Call</a></li><li><a href="#retainers">Embedded GC</a></li><li><a href="#retainers">GC + Compliance</a></li><li><a href="#retainers">Build your retainer</a></li></ul></div>
+      <div><h5>Library</h5><ul><li><a href="#resources?type=article">Articles</a></li><li><a href="#resources?type=blog">Commentary</a></li><li><a href="#resources">The Synovate Brief</a></li></ul></div>
+      <div><h5>Access</h5><ul><li><a href="#portals?p=corp">Corporate retainer portal</a></li><li><a href="#portals?p=client">Client portal</a></li><li><a href="#pay">Pay an invoice</a></li><li><a href="#about">About Sheldon</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="giant" aria-hidden="true">Lex Synovate</div><div class="giant-tag" aria-hidden="true">let’s synovate.</div>
+    <div class="legal"><span>© <span id="yr"></span> Lex Synovate™. Let’s Synovate™. Sheldon Mycoo, Attorney-at-Law · Allum Chambers · Trinidad and Tobago.</span><span>This site provides general information, not legal advice.</span></div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="mbg" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" id="modal"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ==========================================================
+   DATA — disciplines (litigation first, GC second)
+   ========================================================== */
+const D = [
+  {k:"lit",name:"Litigation & Dispute Resolution",short:"Litigation",desc:"Commercial, tax and regulatory disputes, argued with the strategy of someone who also drafts the contracts and builds the compliance programmes.",pts:["Commercial disputes","Tax appeals","Regulatory enforcement","Injunctions & urgent relief","Settlement strategy"]},
+  {k:"gc",name:"General Counsel Retainers",short:"General Counsel",desc:"Attorney-led legal support within your leadership cadence, with a scope shaped around what your business needs."},
+  {k:"fx",name:"Forensic Accounting & Fraud Investigations",short:"Forensic & Fraud",desc:"Forensic audits, fraud investigations and asset tracing, with findings prepared for use in appropriate proceedings where required."},
+  {k:"tax",name:"Tax Advisory & Planning",short:"Tax",desc:"Structuring, planning and tax controversy for companies, families and individuals."},
+  {k:"aml",name:"AML & Financial Crime",short:"AML",desc:"Risk assessments, programme design, independent reviews and remediation."},
+  {k:"corp",name:"Corporate & Commercial",short:"Corporate",desc:"Transactions, joint ventures and contracts, drafted with tax and compliance already considered."},
+  {k:"reg",name:"Regulatory & Governance",short:"Regulatory",desc:"Licensing, regulator engagement and board frameworks designed to support sound governance."},
+  {k:"xb",name:"Cross-Border & Global Mobility",short:"Cross-Border",desc:"Residency, economic substance, and the movement of people and capital across borders."}
+];
+const DM = Object.fromEntries(D.map(d=>[d.k,d]));
+const T = {
+  article:{one:"Article",many:"Articles",c:"ty-article",sw:"#E3E2FF"},
+  blog:{one:"Commentary",many:"Commentary",c:"ty-blog",sw:"#F4B728"}
+};
+/* Published pieces only, each approved by Sheldon before it goes in. Any reference to a decision must be real,
+   accurately cited, and carry: "General information only. Outcomes depend on their facts, and decisions may be
+   appealed, reversed or otherwise change." */
+const R = [];
+
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const AR='<svg viewBox="0 0 16 16"><use href="#ar"/></svg>';
+
+/* marquee */
+const mqItems=D.map(d=>`<span>${d.short}</span>`).join("");
+$("#mq").innerHTML=mqItems+mqItems+mqItems+mqItems;
+
+/* bento */
+$("#bento").innerHTML=D.map((d,i)=>{
+  const cls="t"+(i+1);
+  if(i===0) return `<a class="tile ${cls} rv" href="#resources?area=${d.k}"><span class="ghost">§</span>
+    <div class="n"><span>01 / Lead discipline</span><span class="go">${AR}</span></div>
+    <div><h3>${d.name.replace(" & ","<br>& ")}</h3><p style="font-size:17px">${d.desc}</p>
+    <div class="pts">${d.pts.map(p=>`<span>${p}</span>`).join("")}</div></div></a>`;
+  if(i===1) return `<a class="tile ${cls} rv dl1" href="#retainers"><span class="ghost">GC</span>
+    <div class="n"><span>02 / Signature service</span><span class="go">${AR}</span></div>
+    <div><h3>General<br>Counsel<br>Retainers</h3><p>${d.desc}</p><span class="retainer-chip">See retainer plans →</span></div></a>`;
+  return `<a class="tile ${cls} rv dl${i%3}" href="#resources?area=${d.k}"><span class="ghost">0${i+1}</span>
+    <div class="n"><span>0${i+1}</span><span class="go">${AR}</span></div>
+    <div><h3>${d.name}</h3><p>${d.desc}</p></div></a>`;
+}).join("");
+$("#fDisc").innerHTML=D.map(d=>`<li><a href="${d.k==="gc"?"#retainers":"#resources?area="+d.k}">${d.short}</a></li>`).join("");
+
+/* ==========================================================
+   RETAINER SECTION (home = condensed, retainers view = full)
+   ========================================================== */
+const TIERS=[
+  {n:"01",name:"Counsel on Call",for:"For owner-led and growing businesses",fee:"Standing legal support",feeSub:"Defined scope and service rhythm",li:["A named legal contact and agreed communication arrangements","Contract review and drafting within the agreed scope","Routine employment, supplier and customer issues","Periodic legal health check"]},
+  {n:"02",name:"Embedded GC",for:"Your general counsel, in the room",fee:"Ongoing counsel relationship",feeSub:"Scope agreed for your business",feat:true,li:["Everything in Counsel on Call","Attends leadership and board meetings","Supports the development and review of policy and contract frameworks","Coordinates and supervises external counsel","Quarterly legal risk report to the board","Early legal support when disputes or contentious issues arise"]},
+  {n:"03",name:"GC + Compliance",for:"For regulated and reporting entities",fee:"Counsel and compliance coverage",feeSub:"Engagement terms agreed in writing",li:["Everything in Embedded GC","AML/CFT programme oversight","Support for your compliance officer","Annual risk assessment refresh","Staff and board AML training","Preparation for regulator inspections"]}
+];
+function retainerHTML(full){
+  return `<div class="wrap">
+    <div class="sec-h">
+      <div class="rv"><span class="tag" style="color:#fff"><span class="pip"></span>02 / Signature service</span>
+        <h2 class="d" style="margin-top:16px">Your GC,<br><span class="s">on retainer.</span></h2></div>
+      <p class="rv dl1">A Lex Synovate general counsel relationship gives a business continuing access to legal judgment as decisions are made—not only after a dispute or regulatory issue has arisen. The scope is shaped around the organisation’s leadership cadence, legal priorities and risk profile.</p>
+    </div>
+    <div class="why">
+      <div class="rv"><b>At the point of decision</b><p>Legal judgment at the point decisions are made.</p></div>
+      <div class="rv dl1"><b>Before pressure arrives</b><p>A counsel relationship that understands the business before pressure arrives.</p></div>
+      <div class="rv dl2"><b>Considered together</b><p>Contracts, governance, disputes, tax and compliance considered together.</p></div>
+      <div class="rv dl3"><b>In your cadence</b><p>Attorney-led support within your leadership cadence.</p></div>
+    </div>
+    <div class="tiers">${TIERS.map((t,i)=>`
+      <article class="tier ${t.feat?"feat":""} rv dl${i}">
+        ${t.feat?'<span class="flag">Recommended</span>':""}
+        <div class="tn"><span>Retainer ${t.n}</span><span>Scope agreed</span></div>
+        <h3>${t.name}</h3><p class="for">${t.for}</p>
+        <div class="fee"><b>${t.fee}</b>${t.feeSub}</div>
+        <ul>${t.li.map(x=>`<li><span>${x}</span></li>`).join("")}</ul>
+        <a class="btn ${t.feat?"b-hot":"b-white"}" href="#contact" data-tier="${t.name}">Request ${t.name} ${AR}</a>
+      </article>`).join("")}
+    </div>
+    ${full?`
+    <div class="builder rv" id="builder">
+      <div class="b-left">
+        <h3>Build your <span class="s">retainer.</span></h3>
+        <p style="color:var(--grey);margin-top:10px">Answer three quick questions and we’ll suggest a starting point. We finalise the scope together on a call.</p>
+        <div class="q"><div class="ql">Team size</div><div class="seg" id="bSize">
+          ${["1–10","11–50","51–250","250+"].map((s,i)=>`<label><input type="radio" name="size" value="${i}" ${i===1?"checked":""}><span>${s}</span></label>`).join("")}</div></div>
+        <div class="q"><div class="ql">What do you need covered?</div><div class="seg" id="bNeeds">
+          ${[["contracts","Contracts"],["board","Board & governance"],["disputes","Disputes"],["aml","AML / compliance"],["tax","Tax"],["reg","Regulator contact"],["xb","Cross-border"]].map(([v,l],i)=>`<label><input type="checkbox" value="${v}" ${i<2?"checked":""}><span>${l}</span></label>`).join("")}</div></div>
+        <div class="q"><label for="bHrs">Expected legal involvement <span class="hrs" id="hrsOut">12 hrs</span></label>
+          <input type="range" id="bHrs" min="4" max="60" step="2" value="12"></div>
+      </div>
+      <div class="b-right" aria-live="polite">
+        <span class="tag"><span class="pip" style="background:var(--lime)"></span>Our suggestion</span>
+        <div class="rec" id="rec">Embedded GC</div>
+        <p class="why-rec" id="recWhy"></p>
+        <ul id="recList"></ul>
+        <a class="btn b-hot" href="#contact" id="recBtn">Request this retainer ${AR}</a>
+      </div>
+    </div>
+    <div class="compare">
+      <div class="a rv"><h4>Without a GC</h4><ul><li>Lawyers called only once there’s a problem</li><li>Different advisors who don’t know the business</li><li>Legal questions held back until they become urgent</li><li>Tax, AML and contracts handled separately</li></ul></div>
+      <div class="b rv dl1"><h4>With a Lex Synovate retainer</h4><ul><li>A named legal contact who knows your business and your board</li><li>Legal risk considered as decisions are made</li><li>Engagement terms agreed in writing</li><li>Litigation, tax and AML perspectives in one relationship</li></ul></div>
+    </div>`:`<div style="margin-top:50px;display:flex;gap:10px;flex-wrap:wrap" class="rv"><a class="btn b-hot" href="#retainers">Build your retainer ${AR}</a><a class="btn b-line" href="#portals?p=corp">See the retainer portal</a></div>`}
+  </div>`;
+}
+$("#retainerHome").innerHTML=retainerHTML(false);
+$("#retainerFull").innerHTML=retainerHTML(true);
+
+function recompute(){
+  const size=+($('input[name=size]:checked')||{value:1}).value;
+  const needs=$$("#bNeeds input:checked").map(i=>i.value);
+  const hrs=+$("#bHrs").value;
+  $("#hrsOut").textContent=hrs+" hrs";
+  let tier=0;
+  if(needs.includes("board")||hrs>=12||size>=2) tier=1;
+  if(needs.includes("aml")||needs.includes("reg")) tier=2;
+  if(tier===0 && needs.length>=4) tier=1;
+  const t=TIERS[tier];
+  const why=[
+    "Standing support for day-to-day legal questions, with a named legal contact and agreed communication arrangements.",
+    "You need legal judgment at the leadership table. An embedded GC supports board and leadership decisions, with early legal support if disputes arise.",
+    "Because you’re regulated, compliance oversight should be part of the retainer rather than a separate engagement."
+  ][tier];
+  const extras={contracts:"Contract framework",board:"Board meeting attendance",disputes:"Early legal support on disputes",aml:"AML programme oversight",tax:"Tax risk review",reg:"Regulator correspondence",xb:"Cross-border structuring support"};
+  $("#rec").textContent=t.name;
+  $("#recWhy").textContent=why;
+  $("#recList").innerHTML=[`Expected involvement: about ${hrs} hours a month`,`${["Small","Growing","Mid-size","Large"][size]} team`,...needs.map(n=>extras[n])].map(x=>`<li>${x}</li>`).join("");
+  $("#recBtn").dataset.tier=t.name;
+  $("#recBtn").dataset.detail=`expected involvement about ${hrs} hrs/month; covers: ${needs.map(n=>extras[n]).join(", ")||"general advice"}`;
+}
+$("#builder").addEventListener("input",recompute);
+recompute();
+
+/* tier CTA → prefill contact */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-tier]"); if(!b) return;
+  $("#interest").value="A general counsel retainer";
+  $("#cmsg").value=`I’d like to discuss the ${b.dataset.tier} retainer.${b.dataset.detail?" ("+b.dataset.detail+")":""}`;
+});
+
+/* ==========================================================
+   RESOURCES
+   ========================================================== */
+const st={type:"all",area:"all",q:""};
+function tyTag(r){return `<span class="ty ${T[r.type].c}">${T[r.type].one}</span>`}
+$("#teaser").innerHTML=`<a class="rcard rv" href="#resources" style="grid-column:1/-1"><span class="ty ty-article">The Index</span><h3>Practical legal and commercial insight is being prepared.</h3><p>The Lex Synovate library will bring together practical commentary on disputes, governance, tax, AML, regulation and cross-border business.</p><div class="ft"><span>The Synovate Brief</span><span>Subscribe →</span></div></a>`;
+
+function renderFilters(){
+  $("#fType").innerHTML=[["all","All"],...Object.entries(T).map(([k,t])=>[k,t.many])].map(([k,n])=>`<button data-t="${k}" class="${st.type===k?"on":""}" aria-pressed="${st.type===k}">${k!=="all"?`<i style="background:${T[k].sw}"></i>`:""}${n}</button>`).join("");
+  $("#fArea").innerHTML=[["all","Every discipline"],...D.map(d=>[d.k,d.short])].map(([k,n])=>`<button data-a="${k}" class="${st.area===k?"on":""}" aria-pressed="${st.area===k}">${n}</button>`).join("");
+}
+function renderIdx(){
+  const q=st.q.trim().toLowerCase();
+  const list=R.filter(r=>(st.type==="all"||r.type===st.type)&&(st.area==="all"||r.area===st.area)&&(!q||[r.title,r.ex,DM[r.area].name].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+  $("#idx").innerHTML=list.length?list.map(r=>`<button class="idx-row" data-id="${r.id}">
+    ${tyTag(r)}<h3>${r.title}<small>${r.ex}</small></h3>
+    <span class="ar">${DM[r.area].short}</span><span class="dt">${fmt(r.date)}</span><span class="go">${AR}</span></button>`).join("")
+    :`<div class="empty"><b>${R.length?"Nothing matches.":"Practical legal and commercial insight is being prepared."}</b>${R.length?"Try another filter or clear the search.":"Subscribe to the Synovate Brief below to hear when the first pieces are published."}</div>`;
+}
+$("#fType").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.type=b.dataset.t;renderFilters();renderIdx();};
+$("#fArea").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.area=b.dataset.a;renderFilters();renderIdx();};
+$("#q").oninput=e=>{st.q=e.target.value;renderIdx();};
+
+/* modal reader */
+let lastF=null;
+const TOPC={article:"background:var(--lilac)",blog:"background:var(--lime)"};
+function openR(id){
+  const r=R.find(x=>x.id==id); if(!r) return; lastF=document.activeElement;
+  const facts="";
+  $("#modal").innerHTML=`<div class="m-top" style="${TOPC[r.type]}"><button class="x" id="mx" aria-label="Close">×</button>
+    <span class="tag">${T[r.type].one} · ${DM[r.area].name}</span><h2 id="mt">${r.title}</h2>
+    <div class="meta"><span>Sheldon Mycoo</span><span>${fmt(r.date)}</span><span>${r.min} min read</span></div></div>
+    <div class="m-body"><p class="lede">${r.ex}</p>${facts}
+    <h4>${{article:"Key takeaways",blog:"In short"}[r.type]}</h4>
+    <ol>${r.pts.map(p=>`<li>${p}</li>`).join("")}</ol>
+    <p style="font-size:13px;color:var(--grey);margin-top:18px">General information only, not legal advice.</p>
+    <div class="m-cta"><b>Want to discuss this?</b><a class="btn b-hot" href="#contact" data-close>Make an enquiry ${AR}</a></div></div>`;
+  $("#mbg").classList.add("open");$("#mbg").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  setTimeout(()=>$("#mx").focus(),60);
+}
+function closeR(){$("#mbg").classList.remove("open");$("#mbg").setAttribute("aria-hidden","true");document.body.style.overflow="";lastF&&lastF.focus&&lastF.focus();}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-id]"); if(c&&!e.target.closest(".modal")){openR(c.dataset.id);return;}
+  if(e.target.id==="mbg"||e.target.closest("#mx")||e.target.closest("[data-close]")) closeR();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeR();});
+
+$("#sub").onsubmit=e=>{e.preventDefault();$("#smsg").textContent=/.+@.+\..+/.test($("#se").value)?"You’re subscribed. Watch for the next Synovate Brief.":"Please enter a valid email address.";};
+
+/* ==========================================================
+   PORTALS — sign-in gates + DEMO dashboards (no real auth; wire to your provider)
+   ========================================================== */
+let portal="corp";
+const GATE={
+  corp:{side:"corp",h:"Corporate<br>retainer portal",sub:"For businesses on a Lex Synovate general counsel retainer.",id:"Company email",
+    feats:[["Retainer overview","Scope and renewal at a glance"],["Matter board","Every open matter and its status"],["Compliance calendar","Filings, renewals and AML reviews"],["Board pack vault","Minutes, resolutions and policies"],["Request work","Send a new request"],["Invoices","Statements and payment history"]]},
+  client:{side:"cli",h:"Client<br>matter portal",sub:"For individuals and private clients with an active matter.",id:"Email address",
+    feats:[["Matter status","Where your matter stands"],["Messages","Correspond with the Lex Synovate team"],["e-Sign","Review and sign documents online"],["Appointments","Book and manage your calls"],["Document upload","Send the documents we request"],["Billing","View invoices and payments"]]}
+};
+function renderPortal(){
+  $$(".ptabs button").forEach(b=>{b.classList.toggle("on",b.dataset.p===portal);b.setAttribute("aria-selected",b.dataset.p===portal)});
+  const g=GATE[portal];
+  $("#portalBody").innerHTML=`
+  <div class="gate">
+    <form class="signin" id="signin" novalidate autocomplete="off">
+      <span class="tag"><span class="pip" style="background:#20C26B"></span>Portal preview</span>
+      <h3>Welcome back.</h3>
+      <label>${g.id}<input type="email" placeholder="name@${portal==="corp"?"company.com":"email.com"}"></label>
+      <label>Access code<input type="password" placeholder="••••••••" autocomplete="off"></label>
+      <div class="alt"><a href="#contact">Need access?</a><a href="#pay">Pay an invoice</a><span>Client sign-in is not active in this preview</span></div>
+      <button class="btn b-blue" type="submit" style="justify-content:center">Sign in ${AR}</button>
+      <div class="msg" id="smg" role="status"></div>
+      <p class="note">Preview only. Client sign-in, document upload, messaging and matter access are not active on this site.</p>
+    </form>
+    <div class="gate-side ${g.side}">
+      <span class="tag"><span class="pip"></span>${g.sub}</span>
+      <h3>${g.h}</h3>
+      <div class="feat-list">${g.feats.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>
+      <button class="btn ${portal==="corp"?"b-hot":"b-ink"}" id="demoBtn">Preview the dashboard ${AR}</button>
+    </div>
+  </div>
+  <div class="dash" id="dash">${portal==="corp"?corpDash():clientDash()}</div>`;
+  $("#signin").onsubmit=e=>{e.preventDefault();$("#smg").textContent="Client sign-in is not active in this preview. Opening the demonstration interface instead.";openDash();};
+  $("#demoBtn").onclick=openDash;
+}
+function openDash(){
+  const d=$("#dash"); d.classList.add("open");
+  setTimeout(()=>{$$(".meter i",d).forEach(m=>m.style.width=m.dataset.w);},80);
+  d.scrollIntoView({behavior:"smooth",block:"start"});
+  d.querySelectorAll("[data-toast]").forEach(b=>b.onclick=()=>toast(b.dataset.toast));
+}
+function corpDash(){return `
+  <aside class="dside"><div class="who"><div class="av">DH</div><div><b>Demo Holdings Ltd.</b><small>Embedded GC retainer</small></div></div>
+    <a class="on" href="javascript:void 0">Overview</a><a href="javascript:void 0">Matters <em>4</em></a><a href="javascript:void 0">Compliance</a><a href="javascript:void 0">Board vault</a><a href="javascript:void 0">Invoices</a><a href="javascript:void 0">Team</a>
+    <div class="demo">Demonstration interface — not a client record.</div></aside>
+  <div class="dmain">
+    <p class="demo-banner" style="background:var(--lime);color:var(--ink);font-weight:600;border-radius:12px;padding:10px 14px;margin-bottom:18px">Demonstration interface — not a client record.</p>
+    <div class="dtop"><div><h3>Good morning.</h3><p>An example of how retainer work could be shown. Fictional data.</p></div>
+      <button class="btn b-hot" data-toast="Requests are not active in this preview.">+ New request</button></div>
+    <div class="dgrid">
+      <div class="w kpi"><h5>Retainer scope <span>Example</span></h5><b>3<small> / 4</small></b><div class="meter"><i data-w="75%"></i></div><p>Workstreams active</p></div>
+      <div class="w kpi"><h5>Open matters</h5><b>4</b><p>1 needs your input</p></div>
+      <div class="w kpi"><h5>Next board meeting</h5><b>14<small> Jan</small></b><p>Board pack drafting · 60% done</p><div class="meter"><i data-w="60%"></i></div></div>
+      <div class="w span2"><h5>Matter board <span>Updated today</span></h5>
+        <table class="tbl">
+          <tr><td><b>Supplier contract renegotiation</b><div class="m">Corporate · DEMO-01</div></td><td><span class="st a">Your input</span></td><td class="m">Due 22 Dec</td></tr>
+          <tr><td><b>Employment dispute: pre-action</b><div class="m">Litigation · DEMO-02</div></td><td><span class="st b">In progress</span></td><td class="m">Next step 8 Jan</td></tr>
+          <tr><td><b>Annual AML risk assessment refresh</b><div class="m">AML · DEMO-03</div></td><td><span class="st b">In progress</span></td><td class="m">Due 31 Jan</td></tr>
+          <tr><td><b>Group structure tax review</b><div class="m">Tax · DEMO-04</div></td><td><span class="st g">Report ready</span></td><td class="m">Delivered</td></tr>
+        </table></div>
+      <div class="w"><h5>Compliance calendar</h5><div class="cal">
+        <div><span class="dd">Dec<b>31</b></span><span>Annual return filing<small>Corporate registry</small></span></div>
+        <div><span class="dd">Jan<b>15</b></span><span>Quarterly AML report to board<small>Compliance</small></span></div>
+        <div><span class="dd">Jan<b>31</b></span><span>Staff AML refresher training<small>All customer-facing staff</small></span></div></div></div>
+      <div class="w"><h5>Board pack vault</h5><table class="tbl">
+        <tr><td>Q4 minutes (draft)</td><td><span class="st k">Review</span></td></tr>
+        <tr><td>AML policy v4.2</td><td><span class="st g">Approved</span></td></tr>
+        <tr><td>Delegation of authority</td><td><span class="st g">Approved</span></td></tr></table></div>
+      <div class="w"><h5>Quick actions</h5><div class="qa">
+        <button data-toast="Document upload is not active in this preview.">Upload a contract for review <span>→</span></button>
+        <button data-toast="Booking is not active in this preview.">Book time with Sheldon <span>→</span></button>
+        <button data-toast="Retainer details are not active in this preview.">Review retainer scope <span>→</span></button></div></div>
+      <div class="w"><h5>Legal risk pulse <span>Q4</span></h5>
+        <table class="tbl"><tr><td>Contracts</td><td><span class="st g">Low</span></td></tr><tr><td>Disputes</td><td><span class="st a">Watch</span></td></tr><tr><td>Regulatory / AML</td><td><span class="st g">Low</span></td></tr><tr><td>Tax</td><td><span class="st g">Low</span></td></tr></table></div>
+    </div>
+  </div>`}
+function clientDash(){return `
+  <aside class="dside"><div class="who"><div class="av" style="background:var(--blue)">AC</div><div><b>Alex Client</b><small>Private client</small></div></div>
+    <a class="on" href="javascript:void 0">My matter</a><a href="javascript:void 0">Messages <em>2</em></a><a href="javascript:void 0">Documents</a><a href="javascript:void 0">Appointments</a><a href="javascript:void 0">Billing</a>
+    <div class="demo">Demonstration interface — not a client record.</div></aside>
+  <div class="dmain">
+    <p class="demo-banner" style="background:var(--lime);color:var(--ink);font-weight:600;border-radius:12px;padding:10px 14px;margin-bottom:18px">Demonstration interface — not a client record.</p>
+    <div class="dtop"><div><h3>Hi Alex.</h3><p>Example matter: <b>Tax assessment objection</b> · DEMO-11 (fictional)</p></div>
+      <button class="btn b-blue" data-toast="Messaging is not active in this preview.">Message the Lex Synovate team</button></div>
+    <div class="dgrid">
+      <div class="w span3"><h5>Where things stand <span>Step 3 of 5</span></h5>
+        <div class="timeline">
+          <div class="done"><b>Instructed</b><small>12 Oct</small></div>
+          <div class="done"><b>Records reviewed</b><small>4 Nov</small></div>
+          <div class="now"><b>Objection filed</b><small>Awaiting response</small></div>
+          <div><b>Negotiation</b><small>Expected Jan</small></div>
+          <div><b>Resolution</b><small>—</small></div>
+        </div></div>
+      <div class="w"><h5>Action needed</h5><p style="font-size:15px;margin-bottom:14px"><b>Engagement letter addendum</b><br><span style="color:var(--grey);font-size:13.5px">Ready for your signature</span></p>
+        <button class="btn b-hot" style="width:100%;justify-content:center" data-toast="e-Signature is not active in this preview.">Review &amp; sign</button></div>
+      <div class="w"><h5>Next appointment</h5><div class="cal"><div><span class="dd">Thu<b>08</b></span><span>Strategy call, 10:00<small>Video · 30 min</small></span></div></div>
+        <div class="qa" style="margin-top:14px"><button data-toast="Scheduling is not active in this preview.">Reschedule <span>→</span></button></div></div>
+      <div class="w"><h5>Documents</h5><table class="tbl">
+        <tr><td>Notice of objection</td><td><span class="st g">Filed</span></td></tr>
+        <tr><td>2023 bank statements</td><td><span class="st g">Received</span></td></tr>
+        <tr><td>2024 invoices</td><td><span class="st a">Requested</span></td></tr></table>
+        <div class="qa" style="margin-top:12px"><button data-toast="Document upload is not active in this preview.">Upload documents <span>→</span></button></div></div>
+      <div class="w span2"><h5>Messages</h5><div class="msgs">
+        <div class="bubble">Your objection has been filed. We expect an initial response within the statutory period and will update you here.<small>Lex Synovate · 18 Dec</small></div>
+        <div class="bubble me">Thank you. Do you need anything else from me before the call?<small>You · 18 Dec</small></div>
+        <div class="bubble">Just the 2024 invoices when you have a moment. There’s an upload button on this page.<small>Lex Synovate · 19 Dec</small></div></div></div>
+      <div class="w"><h5>Billing</h5><b style="font-family:var(--f-d);font-size:30px;letter-spacing:-.03em">All settled</b><p style="color:var(--grey);font-size:13.5px;margin-top:6px">No outstanding invoices.</p><div class="qa" style="margin-top:12px"><a href="#pay">Pay an invoice <span>→</span></a></div></div>
+    </div>
+  </div>`}
+$$(".ptabs button").forEach(b=>b.onclick=()=>{portal=b.dataset.p;renderPortal();});
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600);}
+
+/* contact */
+$("#cform").onsubmit=async e=>{
+  e.preventDefault();const f=e.target,req=$$("[required]",f),bad=req.filter(i=>!i.value.trim()||(i.type==="email"&&!/.+@.+\..+/.test(i.value)));
+  req.forEach(i=>i.style.borderColor="");
+  if(bad.length){bad.forEach(i=>i.style.borderColor="var(--hot)");bad[0].focus();return;}
+  // Plenty injects window.plentyEnquiry at build time: the enquiry lands in the client app's inbox.
+  const [name,org,email,phone]=$$("input",f).map(i=>i.value.trim()),btn=$("button[type=submit]",f);
+  if(window.plentyEnquiry){
+    btn.disabled=true;
+    try{await window.plentyEnquiry({name,email,subject:$("#interest").value,message:$("#cmsg").value,details:{organisation:org,phone}});}
+    catch(x){if(x.message!=="preview"){btn.disabled=false;toast("Sorry, that didn’t send. Please try again in a moment.");return;}}
+  }
+  f.innerHTML=`<div class="done"><b>Received.</b><p style="color:var(--grey)">Thank you. We’ll be in touch shortly to arrange a time.</p></div>`;
+};
+
+/* ==========================================================
+   PAY AN INVOICE — the site never takes card details. At launch the card
+   option hands off to the payment provider's hosted page (window.plentyPay,
+   if the platform provides it); until then it is a preview.
+   ========================================================== */
+const PAYFORM=$("#payform").innerHTML;
+function payOpen(prefill){
+  prefill=prefill||{};
+  if(!$("#invRows"))$("#payform").innerHTML=PAYFORM;
+  if(window.PLENTY&&window.PLENTY.checkoutUrl){const pv=$("#payform .pv");
+    if(pv&&window.PLENTY.sandbox)pv.textContent="This is a test version of the payment page. No real money moves. To try it, choose USD and use card 4242 4242 4242 4242 with any future expiry date and security code.";
+    else if(pv)pv.remove();}
+  payReset(prefill);
+  if(prefill.result) payResult(prefill);
+}
+/* The payer is back from the payment provider: #pay?result=paid|failed|unconfirmed|unknown&ref=…&cur=…&total=… */
+function payResult(q){
+  const ref=/^[A-Za-z0-9]{4,16}$/.test(q.ref||"")?q.ref:"",cur=/^[A-Z]{3}$/.test(q.cur||"")?q.cur:"",tot=/^\d{1,9}(\.\d{2})?$/.test(q.total||"")?money(+q.total,cur):"";
+  const amount=cur&&tot?` of <b>${tot}</b>`:"";
+  const R={
+    paid:["var(--blue)","Payment received","Thank you.",`Your card payment${amount} was received. We’ll email a receipt once it has been applied to your invoice(s).`],
+    failed:["var(--hot)","Payment not completed","That didn’t go through.","The card payment was not completed. You can try again, use another card, or pay by bank transfer."],
+    unconfirmed:["var(--lime)","Being checked","We’re checking this payment.",`The payment provider reported a result we couldn’t confirm automatically. Please don’t pay again: our accounts team will check it and contact you.`],
+    unknown:["var(--lime)","Not found","We couldn’t find that payment.","If you were charged, please contact our accounts team with the reference on your card statement."]
+  }[q.result]||null;
+  if(!R) return;
+  $("#payform").innerHTML=`<div class="paid"><span class="tag"><span class="pip" style="background:${R[0]}"></span>${R[1]}</span><h3>${R[2]}</h3><p style="color:var(--grey)">${R[3]}</p>
+    ${ref?`<table><tr><td>Payment reference</td><td class="mono">${ref}</td></tr></table>`:""}
+    <button type="button" class="btn ${q.result==="failed"?"b-hot":"b-ink"}" id="payAgain">${q.result==="failed"?"Try again":"Pay another invoice"} ${AR}</button></div>`;
+}
+const INV_RE=/^[A-Z0-9][A-Z0-9\-\/.]{2,23}$/;
+const money=(n,c)=>c+" "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const toNum=v=>{const s=String(v).replace(/[,\s]/g,"");return /^\d+(\.\d{1,2})?$/.test(s)?+s:NaN;};
+function invRow(no="",amt=""){
+  const d=document.createElement("div");d.className="inv-row";
+  d.innerHTML=`<input class="inv-no" aria-label="Invoice number" placeholder="INV-0000" maxlength="24" autocomplete="off" spellcheck="false">
+    <label class="amt" style="all:unset;position:relative;display:block"><span class="cur">TTD</span><input class="inv-amt" aria-label="Amount due" inputmode="decimal" placeholder="0.00" autocomplete="off" style="width:100%"></label>
+    <button type="button" class="inv-x" aria-label="Remove this invoice">×</button>`;
+  $(".inv-no",d).value=no;$(".inv-amt",d).value=amt;
+  return d;
+}
+function payRecalc(){
+  const rows=$$("#invRows .inv-row"),cur=$("#payCur").value;
+  const total=rows.reduce((s,r)=>{const n=toNum($(".inv-amt",r).value);return s+(isNaN(n)?0:n);},0);
+  $("#payTotal").textContent=money(total,cur);
+  $("#payCount").textContent=rows.length+(rows.length===1?" invoice":" invoices");
+  $$("#invRows .cur").forEach(s=>s.textContent=cur);
+  $$("#invRows .inv-x").forEach(b=>b.disabled=rows.length===1);
+  const card=$('input[name=pm]:checked').value==="card";
+  $("#payBtn").firstChild.textContent=card?"Continue to payment ":"Send payment notice ";
+}
+function payReset(prefill){
+  if(!$("#invRows")) return;
+  $("#invRows").innerHTML="";
+  $("#invRows").append(invRow(prefill.inv||"",prefill.amt||""));
+  payRecalc();
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("#payAgain")){payOpen();$("#payform").scrollIntoView({behavior:"smooth",block:"start"});return;}
+  if(e.target.closest("#invAdd")){
+    if($$("#invRows .inv-row").length>=10){$("#payErr").textContent="Up to 10 invoices per payment.";return;}
+    const r=invRow();$("#invRows").append(r);$(".inv-no",r).focus();payRecalc();
+  }
+  const x=e.target.closest(".inv-x");
+  if(x&&!x.disabled){x.closest(".inv-row").remove();payRecalc();}
+});
+document.addEventListener("input",e=>{if(e.target.closest("#payform")){e.target.removeAttribute("aria-invalid");payRecalc();}});
+document.addEventListener("change",e=>{if(e.target.closest("#payform"))payRecalc();});
+document.addEventListener("focusout",e=>{
+  if(e.target.classList.contains("inv-no")) e.target.value=e.target.value.trim().toUpperCase();
+  if(e.target.classList.contains("inv-amt")){const n=toNum(e.target.value);if(!isNaN(n))e.target.value=n.toFixed(2);}
+});
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="payform") return;
+  e.preventDefault();
+  const f=e.target,err=$("#payErr");err.textContent="";
+  $$("[aria-invalid]",f).forEach(i=>i.removeAttribute("aria-invalid"));
+  const cur=$("#payCur").value,seen=new Set(),invoices=[];let bad=null;
+  for(const r of $$("#invRows .inv-row")){
+    const ni=$(".inv-no",r),ai=$(".inv-amt",r),no=ni.value.trim().toUpperCase(),amt=toNum(ai.value);
+    if(!INV_RE.test(no)){ni.setAttribute("aria-invalid","true");bad=bad||[ni,"Enter each invoice number as it appears on the invoice (letters, numbers and dashes)."];}
+    else if(seen.has(no)){ni.setAttribute("aria-invalid","true");bad=bad||[ni,"That invoice number is listed twice."];}
+    if(isNaN(amt)||amt<=0){ai.setAttribute("aria-invalid","true");bad=bad||[ai,"Enter the amount due on each invoice, for example 1250.00."];}
+    seen.add(no);invoices.push({invoice:no,amount:amt});
+  }
+  const name=$("#payName"),email=$("#payEmail");
+  if(!bad&&!name.value.trim()){name.setAttribute("aria-invalid","true");bad=[name,"Please enter the name on the account."];}
+  if(!bad&&!/.+@.+\..+/.test(email.value)){email.setAttribute("aria-invalid","true");bad=[email,"Please enter an email address for your receipt."];}
+  if(!bad&&!$("#payOk").checked){bad=[$("#payOk"),"Please confirm the invoice numbers and amounts match your invoice(s)."];}
+  if(bad){err.textContent=bad[1];bad[0].focus();return;}
+  const method=$('input[name=pm]:checked').value,total=invoices.reduce((s,i)=>s+i.amount,0);
+  const details={invoices,currency:cur,total:+total.toFixed(2),method,reference:$("#payRef").value.trim()};
+  const btn=$("#payBtn");btn.disabled=true;
+  let handedOff=false;
+  try{
+    if(method==="card"&&window.plentyPay){await window.plentyPay(Object.assign({name:name.value.trim(),email:email.value.trim()},details));handedOff=true;}
+    else if(window.plentyEnquiry){await window.plentyEnquiry({name:name.value.trim(),email:email.value.trim(),subject:method==="card"?"Invoice payment (card)":"Invoice payment (bank transfer)",message:invoices.map(i=>i.invoice+": "+money(i.amount,cur)).join("\n"),details});}
+  }catch(x){if(x.message!=="preview"){btn.disabled=false;err.textContent=x.friendly?x.message:"Sorry, that didn’t go through. Please try again in a moment.";return;}}
+  if(handedOff) return;
+  const rows=invoices.map(i=>`<tr><td class="mono">${i.invoice}</td><td>${money(i.amount,cur)}</td></tr>`).join("");
+  f.innerHTML=`<div class="paid">
+    <span class="tag"><span class="pip" style="background:${method==="card"?"var(--hot)":"var(--blue)"}"></span>${method==="card"?"Preview only":"Payment notice received"}</span>
+    <h3>${method==="card"?"Nothing has been charged.":"Thank you."}</h3>
+    <p style="color:var(--grey)">${method==="card"
+      ?"Online card payment is not active in this preview. When it is, this step opens the payment provider’s page to pay the total below."
+      :"We’ve noted your bank transfer. Please use the invoice number as the transfer reference. A receipt will follow once the payment is matched."}</p>
+    <table>${rows}<tr><td><b>Total</b></td><td><b>${money(total,cur)}</b></td></tr></table>
+    <button type="button" class="btn b-ink" id="payAgain">Pay another invoice ${AR}</button></div>`;
+});
+
+/* ==========================================================
+   ROUTER
+   ========================================================== */
+function route(){
+  let [v,qs]=(location.hash.slice(1)||"home").split("?");
+  const p=new URLSearchParams(qs||"");
+  let anchor=null;
+  if(!$$(".view").some(x=>x.dataset.v===v)){ if(document.getElementById(v)){anchor=v;} v="home"; }
+  if(v==="resources"){st.type=T[p.get("type")]?p.get("type"):"all";st.area=DM[p.get("area")]?p.get("area"):"all";st.q="";$("#q").value="";renderFilters();renderIdx();}
+  if(v==="portals"){portal=p.get("p")==="client"?"client":"corp";renderPortal();}
+  if(v==="pay"){payOpen({inv:(p.get("inv")||"").toUpperCase().slice(0,24),amt:p.get("amt")||"",result:p.get("result")||"",ref:p.get("ref")||"",cur:p.get("cur")||"",total:p.get("total")||""});}
+  $$(".view").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
+  $$(".links [data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===v&&!(v==="home")));
+  $("#links").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");
+  closeR();
+  document.title={home:"Lex Synovate — Sheldon Mycoo · Litigation, General Counsel, Tax & AML",retainers:"General Counsel Retainers — Lex Synovate",resources:"Resources — Lex Synovate",portals:"Client Portals — Lex Synovate",about:"About Sheldon Mycoo — Lex Synovate",contact:"Book a consultation — Lex Synovate",pay:"Pay an invoice — Lex Synovate"}[v];
+  if(anchor) setTimeout(()=>{const el=document.getElementById(anchor);scrollTo({top:el.getBoundingClientRect().top+scrollY-90,behavior:"smooth"})},40);
+  else scrollTo({top:0,behavior:"instant"});
+  requestAnimationFrame(watch);
+}
+addEventListener("hashchange",route);
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}}),{threshold:.1,rootMargin:"0px 0px -30px 0px"}):null;
+function watch(){$$(".rv:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"));}
+$("#burger").onclick=()=>{const o=$("#links").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o);$("#burger").textContent=o?"CLOSE":"MENU";};
+$("#yr").textContent=new Date().getFullYear();
+route();
+</script>
+</body>
+</html>

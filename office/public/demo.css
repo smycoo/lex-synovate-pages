@@ -1,0 +1,6 @@
+:root{--above:57px}
+#demo{background:#f1e4c3;color:#0a0f1c;border-bottom:1px solid #b98a3e;padding:4px 16px;display:flex;flex-wrap:wrap;gap:0 18px;justify-content:center;align-items:center;font:450 15px/1.4 "Hanken Grotesk Variable",system-ui,sans-serif;text-align:center}
+#demo p{margin:0}#demo a{color:#1c3557;font-weight:650;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;text-decoration-thickness:1px}#demo-said{flex-basis:100%;font-weight:650;padding-bottom:8px}#demo-said:empty{display:none}
+@media (max-width:600px){#demo{padding-top:10px}}
+#demo label{display:inline-flex;align-items:center;gap:10px;font-weight:600}#demo select{width:auto;max-width:290px;min-height:40px;margin:4px 0;padding:4px 10px;border:1px solid #6d6a63;border-radius:2px;background:#fffdf9;color:#0a0f1c;font:600 15px/1.3 "Hanken Grotesk Variable",system-ui,sans-serif}
+#demo label{white-space:nowrap}

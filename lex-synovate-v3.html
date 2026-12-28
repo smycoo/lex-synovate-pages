@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lex Synovate · Sheldon Mycoo, Attorney-at-Law · Book a consultation</title>
+<meta name="description" content="One attorney for the courtroom and the boardroom: disputes, general counsel, tax, AML and forensic work, together. Sheldon Mycoo, Attorney-at-Law, Trinidad and Tobago.">
+<meta name="theme-color" content="#3B1F4E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* ==========================================================
+   LEX SYNOVATE v3 — one page, built from the approved plan
+   (clients/lex-synovate/site-spec/plan.md). Poster layout, bold motion.
+   Palette "Dusk": plum, burnt orange, peach, lilac mist, ink, paper (v3 only; v1 is navy and brass, v2 teal and red).
+   Orange is for large type, buttons and accents only; small orange text uses --hot-tx. Token names kept from v2: --teal = plum, --hot = orange, --gold = peach, --sea = lilac.
+   ========================================================== */
+:root{
+  --paper:#F7F2EC; --paper-2:#EEE6DF; --white:#FFFFFF;
+  --ink:#0D0D10; --ink-2:#1B1B21; --grey:#6B6A70; --grey-2:#A9A8AE;
+  --teal:#3B1F4E; --teal-dk:#26122F; --sea:#ECE3F2;
+  --hot:#C2410C; --hot-tx:#9A3412; --hot-lt:#FCE5D6;
+  --gold:#FFB58A;
+  --line:rgba(13,13,16,.12); --line-w:rgba(255,255,255,.18);
+  --f-d:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-s:"Instrument Serif",Georgia,serif;
+  --f-t:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-m:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --wrap:1320px; --gut:clamp(18px,3.6vw,48px); --r:22px;
+  --ease:cubic-bezier(.16,.84,.24,1);
+  --out:cubic-bezier(.23,1,.32,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--f-t);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+::selection{background:var(--hot);color:var(--white)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600}
+.skip:focus{top:12px}
+section[id]{scroll-margin-top:96px}
+.tbc{font-family:var(--f-m);font-size:.8em;letter-spacing:.04em;background:var(--gold);color:var(--ink);border-radius:6px;padding:1px 7px;white-space:nowrap}
+
+.d{font-family:var(--f-d);font-weight:800;letter-spacing:-.035em;line-height:.9;text-transform:uppercase}
+.s{font-family:var(--f-s);font-style:italic;font-weight:400;letter-spacing:-.01em;text-transform:none}
+.tag{font-family:var(--f-m);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.tag .pip{width:8px;height:8px;border-radius:50%;background:var(--hot);flex:none}
+.big-p{font-size:clamp(18px,1.55vw,21px);line-height:1.5;max-width:56ch}
+
+/* buttons: spring on hover, a quick press on :active */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .4s var(--spring),background .2s,color .2s,box-shadow .3s;white-space:nowrap;cursor:pointer}
+.btn svg{width:16px;height:16px;flex:none;transition:transform .4s var(--spring)}
+@media (hover:hover){.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:hover svg{transform:translateX(3px) rotate(-45deg)}}
+.btn:active{transform:scale(.97);transition-duration:.12s}
+.btn[disabled]{opacity:.6;cursor:progress}
+.b-hot{background:var(--hot);color:var(--white);box-shadow:0 10px 24px -10px rgba(194,65,12,.7)}
+.b-ink{background:var(--ink);color:var(--white)}
+.b-white{background:var(--white);color:var(--ink)}
+.b-line{border:1.5px solid currentColor}
+.b-teal{background:var(--teal);color:var(--white)}
+.link-btn{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+
+/* ---------------- NAV ---------------- */
+.nav-shell{position:sticky;top:12px;z-index:60;padding:0 var(--gut);margin-top:12px}
+.navbar{max-width:var(--wrap);margin:0 auto;background:rgba(255,255,255,.86);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 18px;gap:16px;box-shadow:0 10px 40px -20px rgba(13,13,16,.25)}
+.logo{display:flex;align-items:center;gap:12px;flex:none;min-height:44px}
+.logo svg{width:38px;height:38px;flex:none}
+.logo .wm{font-family:var(--f-d);font-weight:700;font-size:21px;letter-spacing:-.04em;line-height:1}
+.logo .wm sup{font-size:9px;color:var(--hot-tx);margin-left:1px}
+.logo .wm small{display:block;font-family:var(--f-m);font-weight:400;font-size:9px;letter-spacing:.2em;color:var(--grey);margin-top:4px;text-transform:uppercase}
+.links{display:flex;align-items:center;gap:2px}
+.links a.l{padding:10px 14px;border-radius:999px;font-size:14.5px;font-weight:500;transition:background .2s,color .2s;white-space:nowrap}
+.links a.l:hover{background:var(--paper-2)}
+.links a.l.on{background:var(--ink);color:var(--white)}
+.links .btn{padding:11px 18px;font-size:14px;margin-left:6px;min-height:44px}
+.burger{display:none;min-width:64px;height:46px;border-radius:999px;background:var(--ink);color:var(--white);align-items:center;justify-content:center;font-family:var(--f-m);font-size:12px;padding:0 14px}
+
+/* ---------------- REVEALS (only when JS runs) ---------------- */
+.js .rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.dl1{transition-delay:.07s}.dl2{transition-delay:.14s}.dl3{transition-delay:.21s}
+
+/* ---------------- HERO ---------------- */
+.hero{margin:-74px 0 0;padding:150px 0 0;background:var(--teal);color:var(--white);position:relative;overflow:hidden;border-radius:0 0 48px 48px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.2px);background-size:26px 26px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:end;padding-bottom:70px}
+.hero h1{font-size:clamp(56px,min(9.4vw,14vh),150px);margin:20px 0 0}
+.hero h1 .row{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .row>span{display:inline-block}
+.js .hero h1 .row>span{transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.js .hero h1 .row:nth-child(2)>span{animation-delay:.09s}
+.js .hero h1 .row:nth-child(3)>span{animation-delay:.18s}
+@keyframes up{to{transform:none}}
+.hero h1 .s{color:var(--gold);font-size:.62em;letter-spacing:-.02em;display:inline-block;padding-right:.1em}
+.hero h1 .hl{position:relative;display:inline-block;isolation:isolate}
+.hero h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em;height:.16em;background:var(--hot);z-index:-1;transform-origin:left}
+.js .hero h1 .hl::after{transform:scaleX(0);animation:sweep .9s .9s var(--ease) forwards}
+@keyframes sweep{to{transform:scaleX(1)}}
+.lead{font-family:var(--f-d);font-weight:700;font-size:clamp(21px,2vw,28px);line-height:1.15;letter-spacing:-.02em;max-width:38ch;margin-top:28px}
+.lead em{font-style:normal;color:var(--gold)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.hero .intro{color:rgba(255,255,255,.84);margin-top:30px;max-width:58ch}
+.proof{display:flex;gap:34px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid var(--line-w)}
+.proof div{max-width:210px}
+.proof b{display:block;font-family:var(--f-d);font-weight:800;font-size:32px;letter-spacing:-.04em;line-height:1;color:var(--gold)}
+.proof span{display:block;font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.84);margin-top:6px}
+
+.hero-card{position:relative;width:100%;aspect-ratio:3/4;transform:rotate(3deg);margin-bottom:10px}
+.hero-card .photo{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:radial-gradient(70% 55% at 50% 30%,#FFFFFF,#EFE5F4 75%);border:2px solid rgba(255,255,255,.3);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.hero-card .photo img{position:absolute;left:50%;top:4%;width:205%;max-width:none;height:auto;aspect-ratio:auto;transform:translateX(-51%);mix-blend-mode:multiply}
+.nameplate{position:absolute;left:14px;right:14px;bottom:14px;background:var(--ink);color:rgba(255,255,255,.78);border-radius:16px;padding:12px 14px;font-family:var(--f-m);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.nameplate b{display:block;font-family:var(--f-d);font-size:18px;color:#fff;letter-spacing:-.02em;text-transform:none;margin-bottom:2px}
+.sticker{position:absolute;z-index:3;font-family:var(--f-m);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:9px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 20px -8px rgba(0,0,0,.4);transition:transform .5s var(--spring)}
+@media (hover:hover){.hero-card:hover .sticker{transform:scale(1.06) rotate(0deg)!important}}
+.st1{background:var(--hot);color:#fff;top:9%;left:-22%;transform:rotate(-8deg)}
+.st2{background:var(--gold);color:var(--ink);top:36%;right:-14%;transform:rotate(6deg)}
+.st3{background:#fff;color:var(--ink);bottom:26%;left:-24%;transform:rotate(4deg)}
+.st4{background:var(--ink);color:#fff;bottom:8%;right:-8%;transform:rotate(-5deg)}
+.spin{position:absolute;top:-54px;right:-46px;width:120px;height:120px;z-index:4;animation:rot 16s linear infinite}
+.spin text{font-family:var(--f-m);font-size:10.4px;letter-spacing:.24em;font-weight:600;fill:var(--ink);text-transform:uppercase}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--white);overflow:hidden;border-radius:999px;margin:-28px auto 0;position:relative;z-index:3;max-width:calc(var(--wrap) - 2*var(--gut));transform:rotate(-1.2deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.marquee .track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marquee span{font-family:var(--f-d);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:-.02em;padding:18px 26px;display:inline-flex;align-items:center;gap:26px;white-space:nowrap}
+.marquee span::after{content:"✳";color:var(--hot);font-size:18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------------- SECTIONS ---------------- */
+.sec{padding:clamp(90px,11vw,160px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(44px,6.6vw,104px);margin-top:16px}
+.sec-h h2 .s{color:var(--teal)}
+.sec-h p{max-width:42ch;color:var(--grey)}
+
+/* two rooms */
+.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.room{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/4.6;isolation:isolate;transition:transform .5s var(--spring)}
+@media (hover:hover){.room:hover{transform:translateY(-6px)}.room:hover img{transform:translateX(-50.5%) scale(1.03)}}
+.room.court{background:radial-gradient(60% 45% at 50% 30%,#fff,var(--hot-lt) 85%)}
+.room.board{background:radial-gradient(60% 45% at 50% 30%,#fff,var(--sea) 85%)}
+.room-word{position:absolute;left:0;right:0;top:4%;text-align:center;font-family:var(--f-d);font-weight:800;text-transform:uppercase;letter-spacing:-.06em;font-size:clamp(90px,13vw,200px);line-height:.85;z-index:-1}
+.court .room-word{color:rgba(194,65,12,.26)}
+.board .room-word{color:rgba(59,31,78,.2)}
+.room img{position:absolute;left:50%;top:12%;width:150%;max-width:none;height:auto;transform:translateX(-50.5%);mix-blend-mode:multiply;transition:transform .8s var(--ease)}
+.room-info{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(13,13,16,.93);backdrop-filter:blur(8px);color:#fff;border-radius:22px;padding:22px 24px}
+.room-info h3{font-family:var(--f-d);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(26px,2.6vw,38px);line-height:.95;margin:10px 0 14px}
+.court .room-info .s{color:#FFB58A}
+.board .room-info .s{color:#C9A7E0}
+.room-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.room-chips span{font-size:12.5px;border:1px solid var(--line-w);border-radius:999px;padding:5px 11px}
+
+/* eight areas */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(240px,auto);gap:14px}
+.tile{border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative;overflow:hidden;transition:transform .5s var(--spring),box-shadow .4s;isolation:isolate}
+@media (hover:hover){.tile:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 60px -30px rgba(13,13,16,.4)}}
+.tile .n{font-family:var(--f-m);font-size:12px}
+.tile h3{font-family:var(--f-d);font-weight:800;font-size:clamp(26px,2.3vw,34px);line-height:.95;letter-spacing:-.035em;text-transform:uppercase;overflow-wrap:anywhere}
+.tile p{font-size:15px;margin-top:12px;max-width:44ch;opacity:.86}
+.tile .ghost{position:absolute;right:-.06em;bottom:-.22em;font-family:var(--f-d);font-weight:800;font-size:180px;line-height:1;opacity:.08;z-index:-1;letter-spacing:-.06em;pointer-events:none}
+.tile .book{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:14.5px;border-bottom:1.5px solid currentColor;padding:6px 0}
+.tile .book svg{width:15px;height:15px;transition:transform .4s var(--spring)}
+@media (hover:hover){.tile .book:hover svg{transform:translateX(4px) rotate(-45deg)}}
+.t1{grid-column:span 4;grid-row:span 2;background:var(--ink);color:var(--white)}
+.t1 h3{font-size:clamp(44px,5.6vw,88px)}
+.t1 p{font-size:18px}
+.t1 .ghost{font-size:420px;opacity:.06}
+.t2{grid-column:span 2;grid-row:span 2;background:var(--hot);color:var(--white)}
+.t2 h3{font-size:clamp(34px,3.2vw,50px)}
+.t3,.t4,.t5,.t6,.t7,.t8{grid-column:span 2}
+.t3{background:var(--teal);color:var(--white)}
+.t4{background:var(--sea)}
+.t5{background:var(--white);border:1px solid var(--line)}
+.t6{background:var(--gold)}
+.t7{background:var(--white);border:1px solid var(--line)}
+.t8{background:var(--hot-lt)}
+
+/* how an engagement runs */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:st}
+.step{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:32px 30px 34px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column}
+.step .num{font-family:var(--f-d);font-weight:800;font-size:120px;line-height:.8;letter-spacing:-.06em;color:var(--teal)}
+.step:nth-child(2) .num{color:var(--hot)}
+.step:nth-child(3) .num{color:var(--ink)}
+.step h3{font-family:var(--f-d);font-weight:800;font-size:clamp(28px,2.6vw,38px);text-transform:uppercase;letter-spacing:-.04em;line-height:.95;padding-top:48px}
+.step p{margin-top:10px;color:#2A2A30;max-width:34ch}
+.step .bar{position:absolute;left:0;right:0;top:0;height:6px;background:var(--teal);transform-origin:left}
+.step:nth-child(2) .bar{background:var(--hot)}
+.step:nth-child(3) .bar{background:var(--ink)}
+.js .step.rv .bar{transform:scaleX(0);transition:transform 1s .3s var(--ease)}
+.js .step.rv.in .bar{transform:none}
+.steps-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:2px solid var(--ink)}
+.steps-foot p{max-width:56ch;color:#2A2A30}
+
+/* retainer */
+.ret{background:var(--ink);color:var(--white);border-radius:48px;margin:0 clamp(8px,1.4vw,18px);position:relative;overflow:hidden}
+.ret::before{content:"";position:absolute;width:900px;height:900px;left:-300px;top:-400px;background:radial-gradient(circle,rgba(108,62,140,.55),transparent 60%);pointer-events:none}
+.ret::after{content:"";position:absolute;width:700px;height:700px;right:-250px;bottom:-300px;background:radial-gradient(circle,rgba(194,65,12,.3),transparent 60%);pointer-events:none}
+.ret .wrap{position:relative;z-index:1}
+.ret h2{font-size:clamp(48px,8vw,132px)}
+.ret .sec-h h2 .s{color:var(--hot)}
+.ret .sec-h p{color:rgba(255,255,255,.74)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 70px}
+.why div{border-top:2px solid var(--hot);padding-top:18px}
+.why b{font-family:var(--f-d);font-size:20px;text-transform:uppercase;letter-spacing:-.02em;display:block;line-height:1}
+.why p{font-size:14.5px;color:rgba(255,255,255,.72);margin-top:8px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.tier{background:var(--ink-2);border:1px solid var(--line-w);border-radius:var(--r);padding:34px 30px;display:flex;flex-direction:column;gap:16px;transition:transform .5s var(--spring),border-color .3s}
+@media (hover:hover){.tier:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.4)}}
+.tier .tn{font-family:var(--f-m);font-size:12px;color:var(--grey-2)}
+.tier h3{font-family:var(--f-d);font-weight:800;font-size:36px;line-height:.92;text-transform:uppercase;letter-spacing:-.04em}
+.tier .for{font-family:var(--f-s);font-style:italic;font-size:22px;color:#FFB58A;line-height:1.2}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;padding-top:16px;border-top:1px solid var(--line-w)}
+.tier li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.tier li::before{content:"↗";color:var(--hot);font-weight:700}
+.tier .btn{margin-top:auto;justify-content:center}
+.tier.feat{background:var(--white);color:var(--ink)}
+.tier.feat .tn{color:var(--grey)}
+.tier.feat ul{border-color:var(--line)}
+.tier.feat .for{color:var(--teal)}
+.ret-note{margin-top:28px;font-size:14px;color:rgba(255,255,255,.7);max-width:70ch}
+
+/* about */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.bio-fig{position:relative;border-radius:32px;background:radial-gradient(60% 50% at 50% 35%,#fff,var(--hot-lt) 80%);overflow:hidden;aspect-ratio:4/5}
+.bio-fig img{position:absolute;left:50%;top:6%;width:150%;max-width:none;height:auto;transform:translateX(-50.5%);mix-blend-mode:multiply}
+.bio-fig .sticker{position:absolute}
+.about h2{font-size:clamp(48px,7vw,112px);margin:16px 0 30px}
+.about h2 .s{color:var(--hot-tx)}
+.about p{font-size:18px;margin-bottom:18px;color:#2A2A30;max-width:58ch}
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
+.creds div{border-top:2px solid var(--ink);padding-top:14px}
+.creds b{display:block;font-family:var(--f-d);font-weight:800;font-size:26px;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.creds span{font-size:14.5px;color:var(--grey)}
+
+/* book */
+.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px}
+.c-side{background:var(--ink);color:#fff;border-radius:32px;padding:44px;display:flex;flex-direction:column;gap:22px}
+.c-side h2{font-size:clamp(48px,5.6vw,92px)}
+.c-side h2 .s{color:var(--hot)}
+.next{list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:nx}
+.next li{counter-increment:nx;display:grid;grid-template-columns:36px 1fr;gap:12px;font-size:15.5px;color:rgba(255,255,255,.86)}
+.next li::before{content:counter(nx);width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);font-family:var(--f-m);font-size:12px;font-weight:600;display:grid;place-items:center}
+.next b{color:#fff}
+.c-side dl{margin-top:auto;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:15px;padding-top:22px;border-top:1px solid var(--line-w)}
+.c-side dt{font-family:var(--f-m);font-size:11px;text-transform:uppercase;color:var(--grey-2);padding-top:3px}
+.c-side dd{overflow-wrap:anywhere}
+.cform{background:var(--white);border:1px solid var(--line);border-radius:32px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start}
+.cform .full{grid-column:1/-1}
+.cform label,.cform .lbl{font-family:var(--f-m);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--grey);display:flex;flex-direction:column;gap:8px}
+.cform label .opt{text-transform:none;letter-spacing:0;font-family:var(--f-t);font-size:12.5px}
+.cform input,.cform select,.cform textarea{font-family:var(--f-t);font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;background:var(--paper);min-height:50px;width:100%;min-width:0;transition:border-color .2s}
+.cform textarea{min-height:120px;resize:vertical;line-height:1.5}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(59,31,78,.18)}
+.cform [aria-invalid=true]{border-color:var(--hot-tx)}
+.hint{font-family:var(--f-t);font-size:13px;letter-spacing:0;text-transform:none;color:var(--grey);display:flex;justify-content:space-between;gap:12px}
+.hint .count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--ink);background:var(--paper-2);border-radius:14px;padding:14px 16px}
+.cform .sub{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cform .sub p{font-size:13.5px;color:var(--grey);max-width:40ch}
+.err{grid-column:1/-1;color:var(--hot-tx);font-size:14px;font-weight:500}
+.err:empty{display:none}
+.done{grid-column:1/-1;padding:40px 0}
+.done b{font-family:var(--f-d);font-weight:800;font-size:clamp(40px,4.4vw,60px);text-transform:uppercase;letter-spacing:-.04em;display:block;line-height:.95;margin:14px 0 16px}
+.done p{color:#2A2A30;max-width:52ch;margin-bottom:12px}
+.done small{display:block;color:var(--grey);font-size:13px;margin-top:8px}
+
+/* brief */
+.subscribe{background:var(--hot);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.subscribe h2{font-family:var(--f-d);font-weight:800;font-size:clamp(38px,4.4vw,68px);line-height:.9;text-transform:uppercase;letter-spacing:-.045em}
+.subscribe h2 .s{color:var(--ink)}
+.subscribe p{max-width:42ch}
+.subscribe form{display:flex;flex-direction:column;gap:10px}
+.subscribe .row{display:flex;flex-direction:column;gap:8px}
+.subscribe input{border:0;background:#fff;border-radius:14px;padding:14px 16px;color:var(--ink);min-height:50px;width:100%}
+.subscribe input:focus{outline:3px solid var(--ink);outline-offset:2px}
+.subscribe .msg{font-size:14.5px;min-height:22px;font-weight:500}
+.coming{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.coming span{font-family:var(--f-m);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 12px}
+
+/* pay */
+.pay .c-side{background:var(--teal)}
+.pay .c-side h2 .s{color:var(--gold)}
+.pay-warn{border-top:1px solid var(--line-w);padding-top:16px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.84);max-width:46ch}
+.pay-warn b{color:#fff;font-weight:600}
+.inv-head,.inv-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 44px;gap:10px;align-items:center}
+.inv-head{font-family:var(--f-m);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--grey)}
+.inv-rows{display:grid;gap:10px;margin-top:8px}
+.inv-row .inv-no{text-transform:uppercase}
+.inv-row .amt{position:relative;display:block}
+.inv-row .amt input{padding-left:52px;text-align:right;font-variant-numeric:tabular-nums}
+.inv-row .amt span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--grey);pointer-events:none}
+.inv-x{width:44px;height:44px;font-size:22px;line-height:1;color:var(--grey)}
+.inv-x:hover{color:var(--hot-tx)}
+.inv-x:disabled{visibility:hidden}
+.inv-add{margin-top:10px;font-size:14.5px;font-weight:500;color:var(--ink);min-height:44px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.inv-add:hover{text-decoration-color:var(--ink)}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px}
+.cform .pm label{position:relative;display:block;text-transform:none;letter-spacing:0;font-family:var(--f-t);color:var(--ink);font-size:15px;font-weight:500;padding-left:30px;cursor:pointer}
+.pm label small{display:block;color:var(--grey);font-size:13.5px;font-weight:400;line-height:1.45;margin-top:4px}
+.cform .pm input{position:absolute;left:0;top:2px;accent-color:var(--ink);width:18px;height:18px;min-height:0;margin:0;padding:0}
+.pay-total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:18px;font-size:15px;color:var(--grey)}
+.pay-total b{font-weight:600;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cform .ok{flex-direction:row;align-items:flex-start;gap:12px;text-transform:none;letter-spacing:0;font-family:var(--f-t);font-size:14px;color:var(--ink)}
+.cform .ok input{width:18px;height:18px;min-height:0;margin-top:2px;accent-color:var(--ink);flex:none;padding:0}
+.paid{grid-column:1/-1;padding:30px 0}
+.paid h3{font-family:var(--f-d);font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;margin:12px 0 10px}
+.paid table{width:100%;border-collapse:collapse;margin:22px 0;font-size:15px}
+.paid td{padding:10px 0;border-bottom:1px solid var(--line)}
+.paid td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.paid .mono{font-family:var(--f-m)}
+
+/* footer */
+footer{margin-top:clamp(90px,10vw,140px);background:var(--ink);color:#fff;border-radius:48px 48px 0 0;padding:70px 0 30px;overflow:hidden}
+.f-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid var(--line-w)}
+.f-top h2{font-family:var(--f-d);font-weight:800;font-size:clamp(36px,4.6vw,72px);line-height:.9;text-transform:uppercase;letter-spacing:-.045em;max-width:13ch}
+.f-top h2 .s{color:var(--hot)}
+.f-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:46px 0}
+.f-cols h3{font-family:var(--f-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-2);margin-bottom:14px;font-weight:400}
+.f-cols ul{list-style:none;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.f-cols a{display:inline-block;padding:5px 0}
+.f-cols a:hover{color:#FFB58A}
+.giant{font-family:var(--f-d);font-weight:800;font-size:clamp(52px,15vw,240px);line-height:.8;letter-spacing:-.06em;white-space:nowrap;text-align:center;margin-top:10px}
+.giant-tag{font-family:var(--f-s);font-style:italic;color:var(--hot);text-align:center;font-size:clamp(30px,5vw,80px);line-height:1;margin-top:.4em}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--grey-2);margin-top:30px}
+.legal p{max-width:70ch}
+
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-size:14px;z-index:120;transition:transform .5s var(--spring);box-shadow:0 20px 40px -10px rgba(0,0,0,.4);max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width:1180px){.links a.l{padding:9px 10px;font-size:14px}.logo .wm small{display:none}}
+@media (max-width:1060px){
+  .burger{display:inline-flex}
+  .links{position:fixed;top:84px;left:var(--gut);right:var(--gut);background:var(--white);border:1px solid var(--line);border-radius:28px;flex-direction:column;align-items:stretch;padding:14px;gap:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.3);transform:translateY(-10px) scale(.98);opacity:0;visibility:hidden;transition:opacity .25s var(--out),transform .3s var(--out),visibility 0s .3s}
+  .links.open{transform:none;opacity:1;visibility:visible;transition:opacity .25s var(--out),transform .3s var(--out)}
+  .links a.l{font-family:var(--f-d);font-size:22px;font-weight:700;padding:12px 16px;text-transform:uppercase;letter-spacing:-.03em}
+  .links .btn{margin:6px 0 0;justify-content:center;padding:14px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{justify-self:center;width:min(72%,320px);margin:30px 0 10px}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .t1,.t2{grid-column:span 2;grid-row:auto}
+  .t3,.t4,.t5,.t6,.t7,.t8{grid-column:span 1}
+  .room-grid{grid-template-columns:1fr}
+  .room{aspect-ratio:4/4.4;max-width:560px;width:100%;margin:0 auto}
+  .steps{grid-template-columns:1fr}
+  .step{min-height:0}
+  .why{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:1fr}
+  .about,.contact,.subscribe{grid-template-columns:1fr}
+  .bio-fig{max-width:460px;width:100%;margin:0 auto}
+  .f-cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .navbar{padding-left:14px}
+  .logo .wm{font-size:18px}
+  .logo svg{width:34px;height:34px}
+  .hero{padding-top:118px;border-radius:0 0 32px 32px}
+  .hero h1{font-size:18.5vw;margin-top:16px}
+  .lead{margin-top:22px}
+  .ctas .btn{flex:1 1 100%;justify-content:center}
+  .st1{left:-16%}.st3{left:-18%}.st2{right:-12%}
+  .spin{width:92px;height:92px;top:-36px;right:-26px}
+  .marquee span{font-size:16px;padding:14px 18px}
+  .t3,.t4,.t5,.t6,.t7,.t8{grid-column:span 2}
+  .room{aspect-ratio:auto;padding-top:290px}
+  .room img{top:34px;width:128%}
+  .room-word{font-size:96px}
+  .room-info{position:relative;z-index:1;left:auto;right:auto;bottom:auto;margin:0 10px 10px}
+  .tile .ghost{font-size:120px}
+  .t1 .ghost{font-size:260px}
+  .ret{border-radius:32px}
+  .why{grid-template-columns:1fr}
+  .cform,.c-side,.subscribe{padding:26px}
+  .cform{grid-template-columns:1fr}
+  .creds{grid-template-columns:1fr}
+  .pm{grid-template-columns:1fr}
+  .inv-head,.inv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  .f-cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .rv{opacity:1;transform:none}
+  .js .hero h1 .row>span{transform:none}
+  .js .hero h1 .hl::after,.js .step.rv .bar{transform:none}
+  .marquee .track,.spin{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mk" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#0D0D10"/>
+      <path d="M13 11h7v19h15v7H13z" fill="#fff"/>
+      <path d="M27 31 L38 10" stroke="#C2410C" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ar" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="nav-shell">
+  <nav class="navbar" aria-label="Primary">
+    <a href="#top" class="logo" aria-label="Lex Synovate, back to the top">
+      <svg aria-hidden="true"><use href="#mk"/></svg>
+      <span class="wm">Lex Synovate<sup>™</sup><small>Let’s Synovate™</small></span>
+    </a>
+    <div class="links" id="links">
+      <a class="l" href="#practice">Practice</a>
+      <a class="l" href="#retainer">Retainer</a>
+      <a class="l" href="#about">About</a>
+      <a class="l" href="#pay">Pay an invoice</a>
+      <a class="btn b-hot" href="#book" data-book="" data-from="nav">Book a consultation <svg aria-hidden="true"><use href="#ar"/></svg></a>
+    </div>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="links">MENU</button>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- 1 · HERO: who and what, in one screen -->
+<section class="hero" id="top" aria-labelledby="h-top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag"><span class="pip"></span>Sheldon Mycoo · Attorney-at-Law · Trinidad and Tobago</span>
+      <h1 class="d" id="h-top">
+        <span class="row"><span>Court.</span></span>
+        <span class="row"><span><span class="hl">Board.</span></span></span>
+        <span class="row"><span><span class="s">Same counsel.</span></span></span>
+      </h1>
+      <p class="lead">One attorney for the courtroom and the boardroom: <em>disputes, general counsel, tax, AML and forensic work, together.</em></p>
+      <div class="ctas">
+        <a class="btn b-hot" href="#book" data-book="" data-from="hero">Book a consultation <svg aria-hidden="true"><use href="#ar"/></svg></a>
+        <a class="btn b-white" href="#retainer">Retain your general counsel</a>
+      </div>
+      <p class="intro">Sheldon Mycoo is an Attorney-at-Law whose practice brings litigation, general counsel, tax, financial-crime and forensic perspectives into the same conversation. He represents clients in disputes and supports businesses as they make consequential decisions.</p>
+      <div class="proof">
+        <div><b>T&amp;T</b><span>Attorney-at-Law, called in Trinidad and Tobago</span></div>
+        <div><b>Allum</b><span>Attached to Allum Chambers</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <svg class="spin" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="58" fill="#FFB58A"/>
+        <path id="cp" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/>
+        <text><textPath href="#cp">Let’s Synovate ✳ Let’s Synovate ✳ </textPath></text>
+        <path d="M50 70 L70 50 M58 50h12v12" stroke="#0D0D10" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="sticker st1" aria-hidden="true">Litigation</span>
+      <span class="sticker st2" aria-hidden="true">Tax</span>
+      <span class="sticker st3" aria-hidden="true">AML &amp; Compliance</span>
+      <span class="sticker st4" aria-hidden="true">General Counsel</span>
+      <div class="photo">
+        <img src="assets/sheldon-mycoo.webp" alt="Sheldon Mycoo, Attorney-at-Law" width="800" height="1200" fetchpriority="high">
+        <span class="nameplate"><b>Sheldon Mycoo</b>Attorney-at-Law · Lex Synovate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- 2 · TWO ROOMS: pick the side your problem is on -->
+<section class="sec" id="rooms" aria-labelledby="h-rooms">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="rv"><span class="tag"><span class="pip"></span>Two rooms</span>
+        <h2 class="d" id="h-rooms">Same counsel. <span class="s">Either side</span><br>of the table.</h2></div>
+      <p class="rv dl1">The attorney who represents you in a dispute and the general counsel who helps you plan ahead are the same person. Start on the side your problem is on.</p>
+    </div>
+    <div class="room-grid">
+      <article class="room court rv">
+        <span class="room-word" aria-hidden="true">Court</span>
+        <img src="assets/sheldon-mycoo-court.webp" alt="Sheldon Mycoo in court robes" width="800" height="1200" loading="lazy">
+        <div class="room-info">
+          <span class="tag"><span class="pip"></span>In the courtroom</span>
+          <h3>Argue it. <span class="s">Prove it.</span></h3>
+          <div class="room-chips"><span>Litigation</span><span>Fraud investigations</span><span>Forensic evidence</span><span>Tax disputes</span></div>
+          <a class="btn b-white" href="#book" data-book="Litigation / a dispute" data-from="rooms">Book about a dispute <svg aria-hidden="true"><use href="#ar"/></svg></a>
+        </div>
+      </article>
+      <article class="room board rv dl1">
+        <span class="room-word" aria-hidden="true">Board</span>
+        <img src="assets/sheldon-mycoo.webp" alt="Sheldon Mycoo in a suit" width="800" height="1200" loading="lazy">
+        <div class="room-info">
+          <span class="tag"><span class="pip" style="background:#C9A7E0"></span>In the boardroom</span>
+          <h3>Advise it. <span class="s">Prevent it.</span></h3>
+          <div class="room-chips"><span>GC retainers</span><span>Governance</span><span>AML programmes</span><span>Tax structuring</span></div>
+          <a class="btn b-white" href="#book" data-book="A general counsel retainer" data-from="rooms">Talk about a retainer <svg aria-hidden="true"><use href="#ar"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · EIGHT AREAS: the angles of the work -->
+<section class="sec" id="practice" style="padding-top:0" aria-labelledby="h-practice">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="rv"><span class="tag"><span class="pip"></span>Eight areas of practice</span>
+        <h2 class="d" id="h-practice">One <span class="s">counsel.</span><br>Eight angles.</h2></div>
+      <p class="rv dl1">Legal, commercial and compliance questions, considered together. Choose the area closest to yours and book a first consultation about it.</p>
+    </div>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<!-- 4 · HOW AN ENGAGEMENT RUNS -->
+<section class="sec" id="process" style="padding-top:0" aria-labelledby="h-process">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="rv"><span class="tag"><span class="pip"></span>How an engagement runs</span>
+        <h2 class="d" id="h-process">Three steps. <span class="s">Scope</span><br>before work.</h2></div>
+      <p class="rv dl1">No work starts until the scope is written down and a conflict check is done. You always know what comes next.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <div class="steps-foot rv">
+      <p>The first step is a consultation. Tell us briefly what happened and who else is involved, and we’ll reply with times.</p>
+      <a class="btn b-ink" href="#book" data-book="" data-from="process">Book a consultation <svg aria-hidden="true"><use href="#ar"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · GENERAL COUNSEL ON RETAINER -->
+<section class="sec ret" id="retainer" aria-labelledby="h-retainer">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="rv"><span class="tag"><span class="pip"></span>For boards and owner-managers</span>
+        <h2 class="d" id="h-retainer">Your GC,<br><span class="s">on retainer.</span></h2></div>
+      <p class="rv dl1">A general counsel relationship gives a business continuing access to legal judgment as decisions are made, not only after a dispute or regulatory issue has arisen. The scope is shaped around your leadership cadence, legal priorities and risk profile.</p>
+    </div>
+    <div class="why">
+      <div class="rv"><b>At the point of decision</b><p>Legal judgment where decisions are made.</p></div>
+      <div class="rv dl1"><b>Before pressure arrives</b><p>A counsel relationship that knows the business before a problem does.</p></div>
+      <div class="rv dl2"><b>Considered together</b><p>Contracts, governance, disputes, tax and compliance in one view.</p></div>
+      <div class="rv dl3"><b>In your cadence</b><p>Attorney-led support that fits how your leadership team runs.</p></div>
+    </div>
+    <div class="tiers" id="tiers"></div>
+    <p class="ret-note rv">Every retainer starts the same way: a consultation, then a written scope and engagement terms. Retainer terms are agreed in writing for each business.</p>
+  </div>
+</section>
+
+<!-- 6 · ABOUT SHELDON -->
+<section class="sec" id="about" aria-labelledby="h-about">
+  <div class="wrap about">
+    <div class="bio-fig rv">
+      <img src="assets/sheldon-mycoo-court.webp" alt="Sheldon Mycoo in court robes" width="800" height="1200" loading="lazy">
+      <span class="sticker" style="background:var(--hot);color:#fff;top:10%;left:5%;transform:rotate(-6deg)" aria-hidden="true">Courtroom</span>
+      <span class="sticker" style="background:var(--gold);color:var(--ink);top:30%;right:4%;transform:rotate(5deg)" aria-hidden="true">Boardroom</span>
+    </div>
+    <div>
+      <span class="tag rv"><span class="pip"></span>About</span>
+      <h2 class="d rv" id="h-about">One <span class="s">advisor.</span><br>Every angle.</h2>
+      <p class="rv">Sheldon Mycoo founded Lex Synovate so that courtroom, boardroom, tax and compliance questions could be addressed in the same conversation.</p>
+      <p class="rv dl1">His work moves between the courtroom and the boardroom. He represents clients in disputes, supports the design of compliance frameworks, and acts as retained general counsel to organisations that want continuing legal judgment alongside their leadership team.</p>
+      <div class="creds rv dl2">
+        <div><b>Called in T&amp;T</b><span>Attorney-at-Law, called in Trinidad and Tobago</span></div>
+        <div><b>Allum Chambers</b><span>Attached to Allum Chambers</span></div>
+      </div>
+      <a class="btn b-ink rv dl2" href="#book" data-book="" data-from="about">Book a consultation with Sheldon <svg aria-hidden="true"><use href="#ar"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · BOOK A CONSULTATION -->
+<section class="sec" id="book" style="padding-top:0" aria-labelledby="h-book">
+  <div class="wrap contact">
+    <div class="c-side">
+      <span class="tag"><span class="pip"></span>Book a consultation</span>
+      <h2 class="d" id="h-book">Let’s <span class="s">synovate.</span></h2>
+      <ol class="next">
+        <li><span><b>We reply with times</b> for a first consultation.</span></li>
+        <li><span><b>A conflict check</b> comes before any engagement, which is why we ask who else is involved.</span></li>
+        <li><span><b>Nothing is agreed yet.</b> Sending this form doesn’t create an attorney-client relationship.</span></li>
+      </ol>
+      <dl>
+        <dt>Email</dt><dd><span class="tbc">TO CONFIRM</span></dd>
+        <dt>Phone</dt><dd><span class="tbc">TO CONFIRM</span></dd>
+        <dt>Chambers</dt><dd>Allum Chambers</dd>
+        <dt>Office</dt><dd><span class="tbc">TO CONFIRM</span>, Trinidad and Tobago</dd>
+        <dt>Hours</dt><dd><span class="tbc">TO CONFIRM</span></dd>
+      </dl>
+    </div>
+    <form class="cform" id="bookform" novalidate>
+      <label>Full name<input id="bName" name="name" required maxlength="120" autocomplete="name"></label>
+      <label><span>Organisation <span class="opt">(optional)</span></span><input id="bOrg" name="organisation" maxlength="160" autocomplete="organization"></label>
+      <label>Email<input id="bEmail" name="email" type="email" required autocomplete="email" inputmode="email"></label>
+      <label><span>Phone <span class="opt">(optional)</span></span><input id="bPhone" name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+      <label class="full">Area of practice
+        <select id="bArea" name="area" required><option value="">Choose the closest area</option></select>
+      </label>
+      <label class="full">Other parties involved
+        <input id="bParties" name="otherParties" required maxlength="600" placeholder="Names of people or companies on the other side, or “none”">
+        <span class="hint">For the conflict check. Write “none” if there are none.</span>
+      </label>
+      <label class="full">What happened, in two or three sentences
+        <textarea id="bWhat" name="whatHappened" required minlength="20" maxlength="1200" aria-describedby="bWhatHint"></textarea>
+        <span class="hint" id="bWhatHint"><span>A short outline is enough. Please don’t include confidential documents or sensitive details yet.</span><span class="count" id="bCount">0 / 1200</span></span>
+      </label>
+      <label><span>Deadline or court date <span class="opt">(optional)</span></span><input id="bDeadline" name="deadline" type="date"></label>
+      <p class="err full" id="bErr" role="alert"></p>
+      <div class="sub"><p>Sending this form doesn’t create an attorney-client relationship, and a conflict check comes before any engagement.</p><button class="btn b-hot" type="submit" id="bBtn">Send request <svg aria-hidden="true"><use href="#ar"/></svg></button></div>
+    </form>
+  </div>
+</section>
+
+<!-- 8 · THE SYNOVATE BRIEF -->
+<section class="sec" id="brief" style="padding-top:0" aria-labelledby="h-brief">
+  <div class="wrap">
+    <div class="subscribe rv">
+      <div><span class="tag"><span class="pip" style="background:var(--ink)"></span>Stay in touch</span>
+        <h2 style="margin-top:16px" id="h-brief">The Synovate <span class="s">Brief.</span></h2>
+        <p style="margin-top:14px">Legal and regulatory developments and practical guidance in one short email.</p>
+        <div class="coming"><span>Library · coming</span><span>Client portals · coming</span></div></div>
+      <form id="briefform" novalidate>
+        <div class="row">
+          <label class="sr" for="brName">Your name</label><input id="brName" required maxlength="120" autocomplete="name" placeholder="Your name">
+          <label class="sr" for="brEmail">Email</label><input id="brEmail" type="email" required autocomplete="email" placeholder="you@company.com">
+        </div>
+        <button class="btn b-ink" type="submit" style="align-self:flex-start">Subscribe <svg aria-hidden="true"><use href="#ar"/></svg></button>
+        <p class="msg" id="brMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · PAY AN INVOICE (existing clients) -->
+<section class="sec" id="pay" style="padding-top:0" aria-labelledby="h-pay">
+  <div class="wrap contact pay">
+    <div class="c-side">
+      <span class="tag"><span class="pip" style="background:var(--gold)"></span>For existing clients</span>
+      <h2 class="d" id="h-pay">Pay an <span class="s">invoice.</span></h2>
+      <p style="color:rgba(255,255,255,.86)">Enter the invoice number and amount exactly as they appear on your Lex Synovate invoice. The number is at the top of each invoice and in the email it came with. You can settle more than one invoice in a single payment.</p>
+      <p class="pay-warn"><b>Before you transfer money:</b> our bank details do not change by email. If you receive a message saying they have, call us on <span class="tbc">PHONE TO CONFIRM</span> before paying.</p>
+      <dl><dt>Accounts</dt><dd><span class="tbc">TO CONFIRM</span></dd><dt>Phone</dt><dd><span class="tbc">TO CONFIRM</span></dd></dl>
+    </div>
+    <form class="cform" id="payform" novalidate>
+      <p class="note" role="note" id="payNote">Online card payment is not active yet, and nothing will be charged. You can still send us a bank-transfer notice below.</p>
+      <div class="full">
+        <div class="inv-head" aria-hidden="true"><span>Invoice number</span><span>Amount due</span><span></span></div>
+        <div class="inv-rows" id="invRows"></div>
+        <button type="button" class="inv-add" id="invAdd">Add another invoice</button>
+      </div>
+      <label>Currency
+        <select id="payCur"><option value="TTD">TTD · T&amp;T dollar</option><option value="USD">USD · US dollar</option></select>
+      </label>
+      <label><span>PO or reference <span class="opt">(optional)</span></span><input id="payRef" maxlength="60"></label>
+      <label>Name on the account<input id="payName" required maxlength="120" autocomplete="name"></label>
+      <label>Email for your receipt<input id="payEmail" type="email" required autocomplete="email"></label>
+      <div class="full" role="radiogroup" aria-labelledby="pmLbl">
+        <span class="lbl" id="pmLbl">Payment method</span>
+        <div class="pm">
+          <label><input type="radio" name="pm" value="card" checked>Card<small>You’ll enter your card details on the payment provider’s page, not on this site.</small></label>
+          <label><input type="radio" name="pm" value="transfer">Bank transfer<small>Let us know you’ve paid. Use the invoice number as the transfer reference.</small></label>
+        </div>
+      </div>
+      <div class="pay-total"><span>Total for <span id="payCount">1 invoice</span></span><b id="payTotal">TTD 0.00</b></div>
+      <label class="full ok"><input type="checkbox" id="payOk" required><span>The invoice numbers and amounts above match my invoice(s).</span></label>
+      <p class="err" id="payErr" role="alert"></p>
+      <div class="sub"><p>Payments are applied to the invoice numbers you enter. If something doesn’t match, our accounts team will contact you before applying it.</p><button class="btn b-hot" type="submit" id="payBtn">Continue to payment <svg aria-hidden="true"><use href="#ar"/></svg></button></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <h2>Retain <span class="s">counsel</span> before pressure arrives.</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-self:end">
+        <a class="btn b-hot" href="#book" data-book="" data-from="footer">Book a consultation <svg aria-hidden="true"><use href="#ar"/></svg></a>
+        <a class="btn b-line" href="#retainer">General counsel retainers</a>
+      </div>
+    </div>
+    <div class="f-cols">
+      <div><h3>Areas of practice</h3><ul id="fAreas"></ul></div>
+      <div><h3>Work with us</h3><ul><li><a href="#process">How an engagement runs</a></li><li><a href="#retainer">General counsel on retainer</a></li><li><a href="#about">About Sheldon</a></li><li><a href="#book">Book a consultation</a></li></ul></div>
+      <div><h3>Clients</h3><ul><li><a href="#pay">Pay an invoice</a></li><li><a href="#brief">The Synovate Brief</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li>Allum Chambers</li><li>Trinidad and Tobago</li><li><span class="tbc">EMAIL TO CONFIRM</span></li><li><span class="tbc">PHONE TO CONFIRM</span></li></ul></div>
+    </div>
+    <div class="giant" aria-hidden="true">Lex Synovate</div><div class="giant-tag" aria-hidden="true">let’s synovate.</div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> Lex Synovate™. Sheldon Mycoo, Attorney-at-Law · Allum Chambers · Trinidad and Tobago.</span>
+      <p>This site gives general information, not legal advice. Using it, or sending an enquiry, does not create an attorney-client relationship.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================
+   DATA: from clients/lex-synovate/client.json (site.services, site.steps,
+   site.enquiryNeeds). Keep these in step with that file: Keisha reads it.
+   ========================================================== */
+const AREAS = [ // service → the enquiry area Keisha sees
+  {short:"Litigation",   title:"Litigation & Dispute Resolution", need:"Litigation / a dispute", body:"Commercial, tax and regulatory disputes, argued by someone who also drafts the contracts and builds the compliance programmes."},
+  {short:"General Counsel", title:"General Counsel Retainers",    need:"A general counsel retainer", body:"Attorney-led legal support within your leadership cadence, with a scope shaped around what your business needs."},
+  {short:"Forensic",     title:"Forensic Accounting & Fraud Investigations", need:"Forensic audit / fraud investigation", body:"Forensic audits, fraud investigations and asset tracing, with findings prepared for use in appropriate proceedings where required."},
+  {short:"Tax",          title:"Tax Advisory & Planning",         need:"Tax advice", body:"Structuring, planning and tax controversy for companies, families and individuals."},
+  {short:"AML",          title:"AML & Financial Crime",           need:"AML & financial crime compliance", body:"Risk assessments, programme design, independent reviews and remediation."},
+  {short:"Corporate",    title:"Corporate & Commercial",          need:"Corporate & commercial work", body:"Transactions, joint ventures and contracts, drafted with tax and compliance already considered."},
+  {short:"Regulatory",   title:"Regulatory & Governance",         need:"Regulatory & governance", body:"Licensing, regulator engagement and board frameworks designed to support sound governance."},
+  {short:"Cross-Border", title:"Cross-Border & Global Mobility",  need:"Cross-border & global mobility", body:"Residency, economic substance, and the movement of people and capital across borders."}
+];
+const NEEDS = ["A general counsel retainer","Litigation / a dispute","Forensic audit / fraud investigation","Tax advice","AML & financial crime compliance","Corporate & commercial work","Regulatory & governance","Cross-border & global mobility"];
+const STEPS = [
+  {title:"Consultation", body:"A focused first conversation about the problem and what is at stake."},
+  {title:"Engagement",   body:"A written scope and engagement terms, and a conflict check, before any work starts."},
+  {title:"Counsel",      body:"Advice, drafting and advocacy, with one advisor across law, tax and compliance."}
+];
+/* Retainer shapes from Sheldon's v2 draft (copy still to be confirmed by him). No fees on the site. */
+const TIERS = [
+  {name:"Counsel on Call", for:"For owner-led and growing businesses", li:["A named legal contact and agreed communication arrangements","Contract review and drafting within the agreed scope","Routine employment, supplier and customer issues","Periodic legal health check"]},
+  {name:"Embedded GC", for:"Your general counsel, in the room", feat:true, li:["Everything in Counsel on Call","Attends leadership and board meetings","Supports the development and review of policy and contract frameworks","Coordinates and supervises external counsel","Early legal support when disputes or contentious issues arise"]},
+  {name:"GC + Compliance", for:"For regulated and reporting entities", li:["Everything in Embedded GC","AML/CFT programme oversight","Support for your compliance officer","Annual risk assessment refresh","Staff and board AML training"]}
+];
+
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR='<svg aria-hidden="true"><use href="#ar"/></svg>';
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3200);}
+
+/* marquee, areas, steps, tiers, footer */
+const mq=AREAS.map(a=>`<span>${esc(a.short)}</span>`).join("");
+$("#mq").innerHTML=mq+mq+mq+mq;
+$("#bento").innerHTML=AREAS.map((a,i)=>{
+  const n=String(i+1).padStart(2,"0"), lead=i===0;
+  return `<article class="tile t${i+1} rv dl${i%3}">
+    <span class="ghost" aria-hidden="true">${lead?"§":i===1?"GC":n}</span>
+    <div class="n">${n}${lead?" · Disputes":i===1?" · On retainer":""}</div>
+    <div><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p></div>
+    <a class="book" href="#book" data-book="${esc(a.need)}" data-from="practice">Book a consultation for this ${AR}</a>
+  </article>`;
+}).join("");
+$("#steps").innerHTML=STEPS.map((s,i)=>`<li class="step rv dl${i}"><span class="bar" aria-hidden="true"></span><span class="num" aria-hidden="true">0${i+1}</span><h3><span class="sr">Step ${i+1}: </span>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join("");
+$("#steps").style.listStyle="none";
+$("#tiers").innerHTML=TIERS.map((t,i)=>`<article class="tier ${t.feat?"feat":""} rv dl${i}">
+  <div class="tn">Retainer 0${i+1} · scope agreed in writing</div>
+  <h3>${esc(t.name)}</h3><p class="for">${esc(t.for)}</p>
+  <ul>${t.li.map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ul>
+  <a class="btn ${t.feat?"b-hot":"b-white"}" href="#book" data-book="A general counsel retainer" data-tier="${esc(t.name)}" data-from="retainer">Start a scope conversation ${AR}</a>
+</article>`).join("");
+$("#fAreas").innerHTML=AREAS.map(a=>`<li><a href="#book" data-book="${esc(a.need)}" data-from="footer">${esc(a.title)}</a></li>`).join("");
+$("#bArea").insertAdjacentHTML("beforeend",NEEDS.map(n=>`<option>${esc(n)}</option>`).join(""));
+$("#yr").textContent=new Date().getFullYear();
+
+/* ==========================================================
+   BOOKING: every "book" link pre-selects the area and remembers
+   which section the visitor booked from (contracts/enquiry.md).
+   ========================================================== */
+const booking={section:"",tier:""};
+function bookFor(area,section,tier){
+  if(area&&NEEDS.includes(area)) $("#bArea").value=area;
+  booking.section=section||""; booking.tier=tier||"";
+  closeMenu();
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("#book").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  setTimeout(()=>{const f=$("#bName");if(f&&!f.value)f.focus({preventScroll:true});},reduce?0:650);
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-book]");
+  if(!a) return;
+  e.preventDefault();
+  bookFor(a.dataset.book,a.dataset.from,a.dataset.tier);
+  history.replaceState(null,"","#book");
+});
+
+const daysUntil=v=>{if(!v)return null;const d=new Date(v+"T00:00:00"),t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5);};
+const bWhat=$("#bWhat");
+bWhat.addEventListener("input",()=>{$("#bCount").textContent=bWhat.value.length+" / 1200";});
+$("#bookform").addEventListener("input",e=>e.target.removeAttribute("aria-invalid"));
+$("#bookform").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target,err=$("#bErr");err.textContent="";
+  const v=id=>$(id).value.trim();
+  const checks=[
+    ["#bName",v("#bName"),"Please enter your full name."],
+    ["#bEmail",/^\S+@\S+\.\S+$/.test(v("#bEmail")),"Please enter an email address we can reply to."],
+    ["#bArea",v("#bArea"),"Please choose the area closest to your matter."],
+    ["#bParties",v("#bParties"),"Please name the other parties involved, or write “none”."],
+    ["#bWhat",v("#bWhat").length>=20,"Please describe what happened in two or three sentences."]
+  ];
+  $$("[aria-invalid]",f).forEach(i=>i.removeAttribute("aria-invalid"));
+  const bad=checks.filter(c=>!c[1]);
+  if(bad.length){bad.forEach(c=>$(c[0]).setAttribute("aria-invalid","true"));err.textContent=bad[0][2];$(bad[0][0]).focus();return;}
+  const area=v("#bArea"),deadline=$("#bDeadline").value,dd=daysUntil(deadline),urgent=dd!==null&&dd<=14;
+  const enquiry={
+    name:v("#bName"), email:v("#bEmail"),
+    subject:(urgent?"URGENT · ":"")+"Consultation: "+area,
+    message:v("#bWhat"),
+    details:{organisation:v("#bOrg"),phone:v("#bPhone"),area,otherParties:v("#bParties"),deadline,tier:booking.tier,source:"website",section:booking.section||"book"}
+  };
+  const btn=$("#bBtn");btn.disabled=true;
+  let preview=false;
+  try{
+    if(window.plentyEnquiry) await window.plentyEnquiry(enquiry); else preview=true;
+  }catch(x){
+    if(x&&x.message==="preview") preview=true;
+    else{btn.disabled=false;err.innerHTML="Sorry, that didn’t send. Nothing you typed has been lost: please try again in a moment, or email us at <span class=\"tbc\">EMAIL TO CONFIRM</span>.";return;}
+  }
+  f.innerHTML=`<div class="done" tabindex="-1" id="bDone"><span class="tag"><span class="pip" style="background:var(--teal)"></span>${urgent?"Received · marked urgent":"Received"}</span>
+    <b>Thank you.</b>
+    <p>We’ll reply with times for a first consultation. Sending this form doesn’t create an attorney-client relationship, and a conflict check comes before any engagement.</p>
+    ${urgent?"<p>You gave a date within the next 14 days, so your request is flagged as urgent.</p>":""}
+    ${preview?"<small>Preview: this copy of the site isn’t connected yet, so nothing was sent.</small>":""}</div>`;
+  $("#bDone").focus();
+});
+
+/* The Synovate Brief: a sign-up reaches the same inbox */
+$("#briefform").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("#brName").value.trim(),email=$("#brEmail").value.trim(),msg=$("#brMsg");
+  $("#brName").removeAttribute("aria-invalid");$("#brEmail").removeAttribute("aria-invalid");
+  if(!name){$("#brName").setAttribute("aria-invalid","true");msg.textContent="Please add your name.";$("#brName").focus();return;}
+  if(!/^\S+@\S+\.\S+$/.test(email)){$("#brEmail").setAttribute("aria-invalid","true");msg.textContent="Please check your email address.";$("#brEmail").focus();return;}
+  let preview=false;
+  try{if(window.plentyEnquiry)await window.plentyEnquiry({name,email,subject:"Synovate Brief sign-up",message:"Please add me to The Synovate Brief.",details:{source:"website",section:"brief"}});else preview=true;}
+  catch(x){if(x&&x.message==="preview")preview=true;else{msg.textContent="Sorry, that didn’t go through. Please try again in a moment.";return;}}
+  e.target.innerHTML=`<p class="msg" role="status" style="font-size:18px">You’re on the list. The next Brief will reach ${esc(email)}.${preview?" (Preview: nothing was sent.)":""}</p>`;
+});
+
+/* ==========================================================
+   PAY AN INVOICE: the site never takes card details. Card hands off to
+   the payment provider (window.plentyPay); bank transfer sends a notice.
+   ========================================================== */
+const PAYFORM=$("#payform").innerHTML;
+const INV_RE=/^[A-Z0-9][A-Z0-9\-\/.]{2,23}$/;
+const money=(n,c)=>c+" "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const toNum=v=>{const s=String(v).replace(/[,\s]/g,"");return /^\d+(\.\d{1,2})?$/.test(s)?+s:NaN;};
+function payNote(){
+  const n=$("#payNote");if(!n)return;
+  const c=window.PLENTY||{};
+  if(c.checkoutUrl&&c.sandbox) n.textContent="This is a test version of the payment page. No real money moves. To try it, choose USD and use card 4242 4242 4242 4242 with any future expiry date and security code.";
+  else if(c.checkoutUrl) n.remove();
+}
+function invRow(no="",amt=""){
+  const d=document.createElement("div");d.className="inv-row";
+  d.innerHTML=`<input class="inv-no" aria-label="Invoice number" placeholder="INV-0000" maxlength="24" autocomplete="off" spellcheck="false">
+    <span class="amt"><span class="cur" aria-hidden="true">TTD</span><input class="inv-amt" aria-label="Amount due" inputmode="decimal" placeholder="0.00" autocomplete="off"></span>
+    <button type="button" class="inv-x" aria-label="Remove this invoice">×</button>`;
+  $(".inv-no",d).value=no;$(".inv-amt",d).value=amt;return d;
+}
+function payRecalc(){
+  if(!$("#invRows"))return;
+  const rows=$$("#invRows .inv-row"),cur=$("#payCur").value;
+  const total=rows.reduce((s,r)=>{const n=toNum($(".inv-amt",r).value);return s+(isNaN(n)?0:n);},0);
+  $("#payTotal").textContent=money(total,cur);
+  $("#payCount").textContent=rows.length+(rows.length===1?" invoice":" invoices");
+  $$("#invRows .cur").forEach(s=>s.textContent=cur);
+  $$("#invRows .inv-x").forEach(b=>b.disabled=rows.length===1);
+  const card=$('input[name=pm]:checked').value==="card";
+  $("#payBtn").firstChild.textContent=card?"Continue to payment ":"Send payment notice ";
+}
+function payOpen(prefill){
+  prefill=prefill||{};
+  if(!$("#invRows"))$("#payform").innerHTML=PAYFORM;
+  payNote();
+  $("#invRows").innerHTML="";$("#invRows").append(invRow(prefill.inv||"",prefill.amt||""));payRecalc();
+  if(prefill.result)payResult(prefill);
+}
+/* back from the payment provider: #pay?result=paid|failed|unconfirmed|unknown&ref=…&cur=…&total=… */
+function payResult(q){
+  const ref=/^[A-Za-z0-9]{4,16}$/.test(q.ref||"")?q.ref:"",cur=/^[A-Z]{3}$/.test(q.cur||"")?q.cur:"",tot=/^\d{1,9}(\.\d{2})?$/.test(q.total||"")?money(+q.total,cur):"";
+  const amount=cur&&tot?` of <b>${tot}</b>`:"";
+  const R={
+    paid:["var(--teal)","Payment received","Thank you.",`Your card payment${amount} was received. We’ll email a receipt once it has been applied to your invoice(s).`],
+    failed:["var(--hot)","Payment not completed","That didn’t go through.","The card payment was not completed. You can try again, use another card, or pay by bank transfer."],
+    unconfirmed:["var(--gold)","Being checked","We’re checking this payment.","The payment provider reported a result we couldn’t confirm automatically. Please don’t pay again: our accounts team will check it and contact you."],
+    unknown:["var(--gold)","Not found","We couldn’t find that payment.","If you were charged, please contact our accounts team with the reference on your card statement."]
+  }[q.result];
+  if(!R)return;
+  $("#payform").innerHTML=`<div class="paid"><span class="tag"><span class="pip" style="background:${R[0]}"></span>${R[1]}</span><h3>${R[2]}</h3><p style="color:#2A2A30">${R[3]}</p>
+    ${ref?`<table><tr><td>Payment reference</td><td class="mono">${ref}</td></tr></table>`:""}
+    <button type="button" class="btn ${q.result==="failed"?"b-hot":"b-ink"}" id="payAgain">${q.result==="failed"?"Try again":"Pay another invoice"} ${AR}</button></div>`;
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("#payAgain")){payOpen();$("#pay").scrollIntoView({block:"start"});return;}
+  if(e.target.closest("#invAdd")){
+    if($$("#invRows .inv-row").length>=10){$("#payErr").textContent="Up to 10 invoices per payment.";return;}
+    const r=invRow();$("#invRows").append(r);$(".inv-no",r).focus();payRecalc();
+  }
+  const x=e.target.closest(".inv-x");
+  if(x&&!x.disabled){const row=x.closest(".inv-row"),prev=row.previousElementSibling||row.nextElementSibling;row.remove();payRecalc();if(prev)$(".inv-no",prev).focus();}
+});
+document.addEventListener("input",e=>{if(e.target.closest("#payform")){e.target.removeAttribute("aria-invalid");payRecalc();}});
+document.addEventListener("change",e=>{if(e.target.closest("#payform"))payRecalc();});
+document.addEventListener("focusout",e=>{
+  if(e.target.classList.contains("inv-no"))e.target.value=e.target.value.trim().toUpperCase();
+  if(e.target.classList.contains("inv-amt")){const n=toNum(e.target.value);if(!isNaN(n))e.target.value=n.toFixed(2);}
+});
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="payform")return;
+  e.preventDefault();
+  const f=e.target,err=$("#payErr");err.textContent="";
+  $$("[aria-invalid]",f).forEach(i=>i.removeAttribute("aria-invalid"));
+  const cur=$("#payCur").value,seen=new Set(),invoices=[];let bad=null;
+  for(const r of $$("#invRows .inv-row")){
+    const ni=$(".inv-no",r),ai=$(".inv-amt",r),no=ni.value.trim().toUpperCase(),amt=toNum(ai.value);
+    if(!INV_RE.test(no)){ni.setAttribute("aria-invalid","true");bad=bad||[ni,"Enter each invoice number as it appears on the invoice (letters, numbers and dashes)."];}
+    else if(seen.has(no)){ni.setAttribute("aria-invalid","true");bad=bad||[ni,"That invoice number is listed twice."];}
+    if(isNaN(amt)||amt<=0){ai.setAttribute("aria-invalid","true");bad=bad||[ai,"Enter the amount due on each invoice, for example 1250.00."];}
+    seen.add(no);invoices.push({invoice:no,amount:amt});
+  }
+  const name=$("#payName"),email=$("#payEmail");
+  if(!bad&&!name.value.trim()){name.setAttribute("aria-invalid","true");bad=[name,"Please enter the name on the account."];}
+  if(!bad&&!/^\S+@\S+\.\S+$/.test(email.value.trim())){email.setAttribute("aria-invalid","true");bad=[email,"Please enter an email address for your receipt."];}
+  if(!bad&&!$("#payOk").checked){bad=[$("#payOk"),"Please confirm the invoice numbers and amounts match your invoice(s)."];}
+  if(bad){err.textContent=bad[1];bad[0].focus();return;}
+  const method=$('input[name=pm]:checked').value,total=invoices.reduce((s,i)=>s+i.amount,0);
+  const details={invoices,currency:cur,total:+total.toFixed(2),method,reference:$("#payRef").value.trim()};
+  const btn=$("#payBtn");btn.disabled=true;
+  let handedOff=false,preview=false;
+  try{
+    if(method==="card"&&window.plentyPay){await window.plentyPay(Object.assign({name:name.value.trim(),email:email.value.trim()},details));handedOff=true;}
+    else if(window.plentyEnquiry){await window.plentyEnquiry({name:name.value.trim(),email:email.value.trim(),subject:method==="card"?"Invoice payment (card)":"Invoice payment (bank transfer)",message:invoices.map(i=>i.invoice+": "+money(i.amount,cur)).join("\n"),details:{currency:cur,total:details.total,method,reference:details.reference,invoices:invoices.map(i=>i.invoice+" "+i.amount.toFixed(2)).join(", "),source:"website",section:"pay"}});}
+    else preview=true;
+  }catch(x){if(x&&x.message==="preview")preview=true;else{btn.disabled=false;err.textContent=x&&x.friendly?x.message:"Sorry, that didn’t go through. Please try again in a moment.";return;}}
+  if(handedOff)return;
+  const rows=invoices.map(i=>`<tr><td class="mono">${esc(i.invoice)}</td><td>${money(i.amount,cur)}</td></tr>`).join("");
+  const cardPreview=method==="card";
+  f.innerHTML=`<div class="paid">
+    <span class="tag"><span class="pip" style="background:${cardPreview?"var(--hot)":"var(--teal)"}"></span>${cardPreview?"Not active yet":"Payment notice received"}</span>
+    <h3>${cardPreview?"Nothing has been charged.":"Thank you."}</h3>
+    <p style="color:#2A2A30">${cardPreview?"Online card payment isn’t active yet. When it is, this step opens the payment provider’s page to pay the total below. Meanwhile you can pay by bank transfer.":"We’ve noted your bank transfer. Please use the invoice number as the transfer reference. A receipt will follow once the payment is matched."}${preview&&!cardPreview?" (Preview: nothing was sent.)":""}</p>
+    <table>${rows}<tr><td><b>Total</b></td><td><b>${money(total,cur)}</b></td></tr></table>
+    <button type="button" class="btn b-ink" id="payAgain">Pay another invoice ${AR}</button></div>`;
+});
+
+/* links like #pay?inv=INV-1&amt=10 or #pay?result=paid&ref=… */
+function fromHash(){
+  const [v,qs]=location.hash.slice(1).split("?");
+  if(v!=="pay"||!qs) return;
+  const p=new URLSearchParams(qs);
+  payOpen({inv:(p.get("inv")||"").toUpperCase().slice(0,24),amt:p.get("amt")||"",result:p.get("result")||"",ref:p.get("ref")||"",cur:p.get("cur")||"",total:p.get("total")||""});
+  requestAnimationFrame(()=>$("#pay").scrollIntoView({block:"start"}));
+}
+payOpen();
+fromHash();
+addEventListener("hashchange",fromHash);
+
+/* ==========================================================
+   NAV, REVEALS
+   ========================================================== */
+function closeMenu(){$("#links").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");$("#burger").textContent="MENU";}
+$("#burger").onclick=()=>{const o=$("#links").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o);$("#burger").textContent=o?"CLOSE":"MENU";};
+$$("#links a").forEach(a=>a.addEventListener("click",closeMenu));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#links").classList.contains("open")){closeMenu();$("#burger").focus();}});
+
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}}),{threshold:.1,rootMargin:"0px 0px -30px 0px"}):null;
+$$(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
+
+/* highlight the nav item for the section in view */
+const navMap={practice:"#practice",retainer:"#retainer",about:"#about",pay:"#pay"};
+if(io){const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$$("#links a.l").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===navMap[en.target.id]));}}),{rootMargin:"-45% 0px -50% 0px"});
+  Object.keys(navMap).forEach(id=>so.observe(document.getElementById(id)));}
+</script>
+</body>
+</html>
